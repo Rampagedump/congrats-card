@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전봉현 팀장님 축하 카드</title>
+<meta name="description" content="본부장 표창 수상을 진심으로 축하드립니다. — 기능성소재섹션 일동">
+<meta property="og:title" content="전봉현 팀장님, 본부장 표창 수상을 축하드립니다">
+<meta property="og:description" content="기능성소재섹션 일동이 보내는 축하 카드">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d4a845'/%3E%3Cpath d='M32 14l5.3 11.6 12.7 1.4-9.5 8.6 2.7 12.4L32 41.6 20.8 48l2.7-12.4L14 27l12.7-1.4z' fill='%23070b16'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b16;
+    --bg2:#0e1528;
+    --ink:#f1e9d2;
+    --muted:#a89e85;
+    --gold-hi:#fff4c4;
+    --gold:#e2bd5e;
+    --gold-mid:#c9973a;
+    --gold-lo:#8a6421;
+    --wax:#7d1520;
+    --line:rgba(226,189,94,.38);
+    --serif:"Noto Serif KR", "Nanum Myeongjo", serif;
+    --latin:"Cormorant Garamond", "Times New Roman", serif;
+    --sans:"Noto Sans KR", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #1a2547 0%, transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, #2a1a10 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .stage{
+    position:relative;z-index:2;
+    min-height:100svh;
+    display:grid;place-items:center;
+    grid-template-columns:minmax(0,1fr);
+    padding:32px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- shared ---------- */
+  .eyebrow{
+    font-family:var(--latin);font-weight:600;
+    letter-spacing:.42em;font-size:12px;
+    color:var(--gold);text-transform:uppercase;
+    padding-left:.42em;
+  }
+  .gold{
+    background:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold-mid) 18%,var(--gold-hi) 38%,var(--gold) 52%,var(--gold-lo) 70%,var(--gold) 86%,var(--gold-hi) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    animation:shimmer 7s ease-in-out infinite;
+  }
+  @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+  /* ---------- intro ---------- */
+  .intro{
+    text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:18px;
+    transition:opacity .7s ease, transform .9s cubic-bezier(.6,-.2,.3,1), filter .7s ease;
+  }
+  .intro.leaving{opacity:0;transform:scale(.92) translateY(-20px);filter:blur(6px);pointer-events:none}
+  .intro-title{font-family:var(--serif);font-weight:700;font-size:clamp(28px,7vw,40px);letter-spacing:.04em;margin-top:8px}
+  .intro-sub{font-family:var(--serif);color:var(--muted);font-size:16px;letter-spacing:.06em}
+  .hint{margin-top:22px;font-size:13px;color:var(--muted);letter-spacing:.12em;animation:breathe 2.4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+
+  .seal-wrap{position:relative;width:156px;height:156px;margin:26px 0 8px;display:grid;place-items:center}
+  .seal-wrap::before,.seal-wrap::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1px solid var(--line);
+    animation:ripple 2.8s ease-out infinite;
+  }
+  .seal-wrap::after{animation-delay:1.4s}
+  @keyframes ripple{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+  .seal{
+    position:relative;width:128px;height:128px;border-radius:50%;border:0;cursor:pointer;
+    background:
+      radial-gradient(circle at 34% 28%, #c23a45 0%, #9a1f2a 28%, var(--wax) 58%, #4a0b12 100%);
+    box-shadow:
+      0 0 0 6px rgba(125,21,32,.35),
+      inset 0 -8px 18px rgba(0,0,0,.45),
+      inset 0 6px 12px rgba(255,255,255,.18),
+      0 18px 40px rgba(0,0,0,.6);
+    transition:transform .25s ease, box-shadow .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .seal::before{
+    content:"";position:absolute;inset:13px;border-radius:50%;
+    border:2px solid rgba(240,200,110,.55);
+    box-shadow:inset 0 0 0 4px rgba(0,0,0,.12);
+  }
+  .seal span{
+    position:relative;font-family:var(--serif);font-weight:900;font-size:48px;
+    background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));
+  }
+  .seal:hover{transform:scale(1.05) rotate(-3deg)}
+  .seal:active{transform:scale(.96)}
+  .seal:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
+
+  /* ---------- card ---------- */
+  .card{
+    position:relative;
+    width:min(560px,100%);
+    padding:56px 40px 44px;
+    text-align:center;
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(226,189,94,.10), transparent 70%),
+      linear-gradient(180deg,#121a31 0%, #0c1224 100%);
+    border:1px solid var(--line);
+    border-radius:6px;
+    box-shadow:
+      0 0 0 6px rgba(7,11,22,.9),
+      0 0 0 7px rgba(226,189,94,.25),
+      0 40px 90px rgba(0,0,0,.65),
+      0 0 120px rgba(226,189,94,.08);
+    opacity:0;transform:translateY(40px) scale(.97);
+    transition:opacity 1s ease, transform 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+  .card[hidden]{display:none}
+  .card.show{opacity:1;transform:none}
+  .card::before{ /* inner frame */
+    content:"";position:absolute;inset:12px;border:1px solid rgba(226,189,94,.22);border-radius:3px;pointer-events:none;
+  }
+  .corner{position:absolute;width:46px;height:46px;pointer-events:none}
+  .corner svg{width:100%;height:100%;display:block}
+  .corner.tl{top:6px;left:6px}
+  .corner.tr{top:6px;right:6px;transform:scaleX(-1)}
+  .corner.bl{bottom:6px;left:6px;transform:scaleY(-1)}
+  .corner.br{bottom:6px;right:6px;transform:scale(-1,-1)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .card.show .reveal{opacity:1;transform:none}
+  .card.show .reveal:nth-child(1){transition-delay:.25s}
+  .card.show .reveal:nth-child(2){transition-delay:.45s}
+  .card.show .reveal:nth-child(3){transition-delay:.65s}
+  .card.show .reveal:nth-child(4){transition-delay:.85s}
+  .card.show .reveal:nth-child(5){transition-delay:1.05s}
+  .card.show .reveal:nth-child(6){transition-delay:1.25s}
+  .card.show .reveal:nth-child(7){transition-delay:1.45s}
+  .card.show .reveal:nth-child(8){transition-delay:1.65s}
+
+  .content{position:relative;display:flex;flex-direction:column;align-items:center}
+  .emblem{width:168px;height:168px;margin-bottom:14px;filter:drop-shadow(0 8px 24px rgba(226,189,94,.25))}
+  .award{
+    margin-top:14px;
+    font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.32em;padding-left:.32em;
+    color:var(--ink);
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .award::before,.award::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .award::after{transform:scaleX(-1)}
+  .name{
+    margin-top:18px;
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(44px,12vw,64px);line-height:1.1;letter-spacing:.06em;
+    padding:0 .1em;
+  }
+  .name small{font-size:.42em;font-weight:700;letter-spacing:.08em;margin-left:.15em}
+  .team{
+    margin-top:12px;font-family:var(--serif);font-size:16px;letter-spacing:.22em;padding-left:.22em;color:var(--muted)
+  }
+  .rule{display:flex;align-items:center;gap:14px;width:72%;margin:30px auto 26px;color:var(--gold);font-size:10px}
+  .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+  .rule span:last-child{transform:scaleX(-1)}
+  .msg{font-family:var(--serif);font-size:16px;line-height:2;color:#e6dcc2;max-width:30em;text-wrap:balance}
+  .msg p+p{margin-top:12px}
+  .msg em{font-style:normal;color:var(--gold-hi)}
+  .from{margin-top:32px;font-family:var(--serif);color:var(--muted);font-size:14px;letter-spacing:.08em;line-height:1.9}
+  .from strong{display:block;color:var(--ink);font-weight:700;font-size:17px;letter-spacing:.16em}
+  .actions{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.06em;
+    padding:12px 22px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);color:var(--ink);background:rgba(226,189,94,.06);
+    transition:background .2s, transform .15s, border-color .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{background:rgba(226,189,94,.14);border-color:var(--gold)}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{
+    color:#1a1205;border-color:transparent;font-weight:700;
+    background:linear-gradient(120deg,var(--gold-mid),var(--gold-hi) 50%,var(--gold));
+    box-shadow:0 8px 24px rgba(226,189,94,.25);
+  }
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .count{margin-top:14px;font-size:12px;color:var(--muted);letter-spacing:.08em;min-height:1em}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:5;
+    background:rgba(14,21,40,.95);border:1px solid var(--line);color:var(--ink);
+    padding:10px 18px;border-radius:999px;font-size:13px;transition:.35s ease;pointer-events:none
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .floaty{position:fixed;z-index:4;pointer-events:none;font-size:28px;animation:floatUp 1.8s ease-out forwards}
+  @keyframes floatUp{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-220px) scale(1.2) rotate(var(--rot))}}
+
+  @media (max-width:480px){
+    .eyebrow{letter-spacing:.3em;font-size:11px;padding-left:.3em}
+    .card{padding:48px 22px 36px}
+    .emblem{width:140px;height:140px}
+    .msg{font-size:15px;line-height:1.95}
+    .award{font-size:14px;letter-spacing:.24em}
+  }
+  .static *,.static *::before,.static *::after{animation:none!important;transition:none!important}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="stage">
+  <section class="intro" id="intro">
+    <p class="eyebrow">A Letter of Congratulations</p>
+    <div class="seal-wrap">
+      <button class="seal" id="open" aria-label="축하 카드 열기"><span>祝</span></button>
+    </div>
+    <h1 class="intro-title">전봉현 팀장님께</h1>
+    <p class="intro-sub">축하 카드가 도착했습니다</p>
+    <p class="hint">봉인을 눌러 열어보세요</p>
+  </section>
+
+  <article class="card" id="card" hidden aria-live="polite">
+    <div class="corner tl"><svg viewBox="0 0 46 46"><use href="#flourish"/></svg></div>
+    <div class="corner tr"><svg viewBox="0 0 46 46"><use href="#flourish"/></svg></div>
+    <div class="corner bl"><svg viewBox="0 0 46 46"><use href="#flourish"/></svg></div>
+    <div class="corner br"><svg viewBox="0 0 46 46"><use href="#flourish"/></svg></div>
+
+    <div class="content">
+      <svg class="emblem reveal" id="emblem" viewBox="0 0 200 200" role="img" aria-label="월계관 메달"></svg>
+      <p class="eyebrow reveal">Congratulations</p>
+      <p class="award reveal">본부장 표창 수상</p>
+      <h2 class="name gold reveal">전봉현<small>팀장님</small></h2>
+      <p class="team reveal">기능성소재섹션</p>
+      <div class="rule reveal"><span></span>◆<span></span></div>
+      <div class="msg reveal">
+        <p><em>본부장 표창 수상</em>을 진심으로 축하드립니다.</p>
+        <p>기능성소재섹션을 이끌어 오신 팀장님의 리더십과 헌신이 이렇게 빛나는 결실로 이어졌습니다.</p>
+        <p>늘 앞에서 길을 열어주시는 팀장님 덕분에 저희도 함께 성장할 수 있었습니다.</p>
+        <p>앞으로 걸어가실 길에도 더 큰 영광과 기쁨이 함께하기를 바랍니다.</p>
+      </div>
+      <div class="reveal" style="display:flex;flex-direction:column;align-items:center">
+        <p class="from">2026. 11.<strong>기능성소재섹션 일동</strong></p>
+        <div class="actions">
+          <button class="btn primary" id="cheer">🎉 축하 보내기</button>
+          <button class="btn" id="share">링크 공유</button>
+        </div>
+        <p class="count" id="count"></p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4c4"/>
+      <stop offset=".35" stop-color="#e2bd5e"/>
+      <stop offset=".7" stop-color="#b8862f"/>
+      <stop offset="1" stop-color="#f3d98a"/>
+    </linearGradient>
+    <symbol id="flourish" viewBox="0 0 46 46">
+      <path d="M4 42 V14 Q4 4 14 4 H42" fill="none" stroke="#e2bd5e" stroke-opacity=".75" stroke-width="1.2"/>
+      <path d="M10 42 V18 Q10 10 18 10 H42" fill="none" stroke="#e2bd5e" stroke-opacity=".35" stroke-width="1"/>
+      <circle cx="14" cy="14" r="2.4" fill="#e2bd5e"/>
+      <path d="M14 14 L22 22" stroke="#e2bd5e" stroke-opacity=".5" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.has('static')) document.documentElement.classList.add('static');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('static');
+
+  /* ---------- emblem: laurel wreath + medal ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const em = document.getElementById('emblem');
+  const el = (tag, attrs, parent = em) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n); return n;
+  };
+  const rad = d => d * Math.PI / 180;
+  const wreath = el('g', {});
+  const branch = el('g', {}, wreath);
+  const R = 80, cx = 100, cy = 100;
+  // stem
+  const a0 = 105, a1 = 248;
+  const p = a => [cx + R * Math.cos(rad(a)), cy + R * Math.sin(rad(a))];
+  const [sx, sy] = p(a0), [ex, ey] = p(a1);
+  el('path', {d:`M${sx.toFixed(2)} ${sy.toFixed(2)} A${R} ${R} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`, fill:'none', stroke:'url(#g-gold)', 'stroke-width':1.6, 'stroke-linecap':'round'}, branch);
+  // leaves
+  for (let a = a0 + 6; a <= a1 - 2; a += 13) {
+    const t = (a - a0) / (a1 - a0);
+    const size = 1 - t * 0.35;
+    const [x, y] = p(a);
+    // outer leaf
+    el('ellipse', {cx:0, cy:-9 * size, rx:4.2 * size, ry:10 * size, fill:'url(#g-gold)',
+      transform:`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a + 90 - 90 + 40).toFixed(1)})`, opacity:.95}, branch);
+    // inner leaf
+    el('ellipse', {cx:0, cy:-9 * size, rx:3.8 * size, ry:9 * size, fill:'url(#g-gold)',
+      transform:`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a - 90 + 50 + 180 - 40).toFixed(1)})`, opacity:.8}, branch);
+  }
+  // berry at top
+  const [tx, ty] = p(a1 + 4);
+  el('circle', {cx:tx.toFixed(2), cy:ty.toFixed(2), r:3, fill:'url(#g-gold)'}, branch);
+  // mirror
+  const mirror = branch.cloneNode(true);
+  mirror.setAttribute('transform', 'translate(200 0) scale(-1 1)');
+  wreath.appendChild(mirror);
+
+  // ribbon tails
+  el('path', {d:'M86 168 L76 192 L86 187 L91 196 L98 172 Z', fill:'#7d1520', stroke:'#e2bd5e', 'stroke-width':.8, 'stroke-opacity':.6});
+  el('path', {d:'M114 168 L124 192 L114 187 L109 196 L102 172 Z', fill:'#7d1520', stroke:'#e2bd5e', 'stroke-width':.8, 'stroke-opacity':.6});
+  // medal
+  el('circle', {cx, cy, r:50, fill:'url(#g-gold)'});
+  el('circle', {cx, cy, r:44, fill:'#0f1730'});
+  el('circle', {cx, cy, r:40, fill:'none', stroke:'url(#g-gold)', 'stroke-width':1, 'stroke-dasharray':'1.5 3'});
+  // star
+  const star = [];
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? 11 : 26, ang = rad(-90 + i * 36);
+    star.push(`${(cx + rr * Math.cos(ang)).toFixed(2)},${(cy - 6 + rr * Math.sin(ang)).toFixed(2)}`);
+  }
+  el('polygon', {points:star.join(' '), fill:'url(#g-gold)'});
+  const txt = el('text', {x:cx + 1.2, y:cy + 30, 'text-anchor':'middle', fill:'#e2bd5e', 'font-family':'Cormorant Garamond, serif', 'font-size':9, 'font-weight':600, 'letter-spacing':2.4});
+  txt.textContent = '2026';
+
+  /* ---------- canvas fx ---------- */
+  const cv = document.getElementById('fx');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); addEventListener('resize', resize);
+
+  const GOLDS = ['#fff4c4', '#f3d98a', '#e2bd5e', '#c9973a', '#ffffff', '#9e1f2b'];
+  const dust = [];
+  const DUST_N = reduce ? 0 : Math.round(Math.min(70, W / 14));
+  for (let i = 0; i < DUST_N; i++) dust.push(newDust(true));
+  function newDust(init) {
+    return { x: Math.random() * W, y: init ? Math.random() * H : H + 10,
+      r: Math.random() * 1.6 + .4, vy: -(Math.random() * .25 + .08), vx: (Math.random() - .5) * .12,
+      tw: Math.random() * Math.PI * 2, ts: Math.random() * .03 + .01 };
+  }
+  const bits = [];
+  function burst(x, y, n = 160, spread = 1) {
+    if (reduce) n = Math.round(n / 4);
+    for (let i = 0; i < n; i++) {
+      const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.3 * spread;
+      const sp = Math.random() * 9 + 4;
+      bits.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        w: Math.random() * 7 + 4, h: Math.random() * 4 + 2,
+        rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .35,
+        c: GOLDS[(Math.random() * GOLDS.length) | 0], life: 1, decay: Math.random() * .006 + .006,
+        shape: Math.random() < .25 ? 'circle' : 'rect', wob: Math.random() * 10 });
+    }
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dust) {
+      d.x += d.vx; d.y += d.vy; d.tw += d.ts;
+      if (d.y < -10) Object.assign(d, newDust(false));
+      const a = .25 + .55 * (Math.sin(d.tw) * .5 + .5);
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(242,214,140,${a})`; ctx.fill();
+    }
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i];
+      b.vy += .18; b.vx *= .985; b.vy *= .985;
+      b.wob += .12;
+      b.x += b.vx + Math.sin(b.wob) * .6; b.y += b.vy; b.rot += b.vr;
+      b.life -= b.decay;
+      if (b.life <= 0 || b.y > H + 40) { bits.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, b.life * 1.4);
+      ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+      ctx.fillStyle = b.c;
+      if (b.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, b.h * .8, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.scale(1, Math.cos(b.wob)); ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); }
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ---------- interactions ---------- */
+  const intro = document.getElementById('intro');
+  const card = document.getElementById('card');
+  const openBtn = document.getElementById('open');
+  let opened = false;
+  function openCard() {
+    if (opened) return; opened = true;
+    const r = openBtn.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 200, 1.4);
+    intro.classList.add('leaving');
+    setTimeout(() => {
+      intro.hidden = true;
+      card.hidden = false;
+      scrollTo({ top: 0 });
+      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('show')));
+      setTimeout(() => { burst(W * .2, H * .35, 90, .8); burst(W * .8, H * .35, 90, .8); }, 900);
+    }, 650);
+  }
+  openBtn.addEventListener('click', openCard);
+  if (params.has('open')) { openBtn.blur(); openCard(); }
+
+  const toast = document.getElementById('toast');
+  let tt;
+  function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200); }
+
+  const EMO = ['🎉', '👏', '✨', '🏆', '🥂', '💐'];
+  let cheers = 0;
+  const countEl = document.getElementById('count');
+  document.getElementById('cheer').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top;
+    burst(x, y, 120, 1);
+    for (let i = 0; i < 6; i++) {
+      const f = document.createElement('span');
+      f.className = 'floaty';
+      f.textContent = EMO[(Math.random() * EMO.length) | 0];
+      f.style.left = x + 'px'; f.style.top = (y - 10) + 'px';
+      f.style.setProperty('--dx', ((Math.random() - .5) * 160).toFixed(0) + 'px');
+      f.style.setProperty('--rot', ((Math.random() - .5) * 60).toFixed(0) + 'deg');
+      f.style.animationDelay = (i * 70) + 'ms';
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 2400);
+    }
+    cheers++;
+    countEl.textContent = `축하를 ${cheers}번 보냈어요`;
+  });
+
+  document.getElementById('share').addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    const data = { title: '전봉현 팀장님 축하 카드', text: '본부장 표창 수상을 축하드립니다!', url };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(url); say('링크를 복사했어요');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      prompt('링크를 복사하세요', url);
+    }
+  });
+})();
+</script>
+</body>
+</html>

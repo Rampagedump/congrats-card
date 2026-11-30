@@ -155,6 +155,11 @@
   .card.show .reveal:nth-child(6){transition-delay:1.25s}
   .card.show .reveal:nth-child(7){transition-delay:1.45s}
   .card.show .reveal:nth-child(8){transition-delay:1.65s}
+  .card.show .reveal:nth-child(9){transition-delay:1.85s}
+
+  .logo{display:block;height:auto;user-select:none;-webkit-user-drag:none}
+  .intro-logo{width:132px;opacity:.92;margin-bottom:28px}
+  .card-logo{width:112px;opacity:.9;margin-bottom:26px}
 
   .content{position:relative;display:flex;flex-direction:column;align-items:center}
   .emblem{width:168px;height:168px;margin-bottom:14px;filter:drop-shadow(0 8px 24px rgba(226,189,94,.25))}
@@ -229,6 +234,7 @@
 
 <main class="stage">
   <section class="intro" id="intro">
+    <img class="logo intro-logo" src="assets/posco-intl-logo.svg" alt="포스코인터내셔널">
     <p class="eyebrow">A Letter of Congratulations</p>
     <div class="seal-wrap">
       <button class="seal" id="open" aria-label="축하 카드 열기"><span>祝</span></button>
@@ -245,6 +251,7 @@
     <div class="corner br"><svg viewBox="0 0 46 46"><use href="#flourish"/></svg></div>
 
     <div class="content">
+      <img class="logo card-logo reveal" src="assets/posco-intl-logo.svg" alt="포스코인터내셔널">
       <svg class="emblem reveal" id="emblem" viewBox="0 0 200 200" role="img" aria-label="월계관 메달"></svg>
       <p class="eyebrow reveal">Congratulations</p>
       <p class="award reveal">본부장 표창 수상</p>

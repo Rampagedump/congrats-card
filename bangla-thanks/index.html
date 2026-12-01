@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="ধন্যবাদ! 홍예담 사원님, 올 한 해 정말 고마웠어요">
+<meta property="og:description" content="다카에서 치타공까지, 같이 달린 2026년 방글라데시 출장 앨범">
+<meta name="theme-color" content="#0B3A2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23006A4E'/%3E%3Ccircle cx='14' cy='16' r='8' fill='%23F42A41'/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>예담 씨의 방글라 출장 앨범</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Do+Hyeon&family=Galada&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<style>
+/* Layout: one column on a deep Bangladesh-green ground stitched like a nakshi kantha quilt.
+   Rickshaw-art tin plates frame the title and the letter; a rickshaw ride from Dhaka to Chattogram drives the story.
+   Deliberately single-theme (a painted night-green world), so every color is set explicitly. */
+:root{
+  --bg:#0B3A2C; --bg-2:#114A39; --rule:#2A6450;
+  --ink:#FFF5E1; --muted:#BFD6C8;
+  --red:#F42A41; --marigold:#FFB627; --magenta:#E5398B; --cyan:#27C3D9; --leaf:#3BBF6E;
+  --cream:#FFF3D6; --paper-ink:#2B1E14; --paper-muted:#7A6450;
+  --f-display:"Do Hyeon","Gowun Dodum",system-ui,sans-serif;
+  --f-bangla:"Galada","Baloo Da 2",serif;
+  --f-label:"Baloo Da 2","Do Hyeon",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-letter:"Nanum Myeongjo","Gowun Dodum",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255,182,39,.07) 22px 23px),
+    repeating-linear-gradient(90deg, rgba(255,245,225,.05) 0 6px, transparent 6px 12px);
+  background-size:100% 23px, 12px 23px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.75;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:22px 64px;
+}
+.wrap{max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:64px}
+h1,h2,h3{font-family:var(--f-display); font-weight:400; margin:0; line-height:1.25; text-wrap:balance}
+p{margin:0}
+
+.topbar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
+.logo-plate{background:var(--cream); border-radius:8px; padding:9px 14px; display:flex}
+.logo-plate img{height:28px; width:auto; display:block}
+.chip{font-family:var(--f-label); font-weight:800; font-size:.78rem; letter-spacing:.12em; color:var(--bg); background:var(--marigold); padding:5px 12px 3px; border-radius:999px}
+
+/* rickshaw-art tin plate */
+.plate{border-radius:22px; padding:9px; background:repeating-linear-gradient(90deg, var(--magenta) 0 18px, var(--marigold) 18px 36px, var(--cyan) 36px 54px, var(--red) 54px 72px, var(--leaf) 72px 90px)}
+.plate-in{background:var(--cream); color:var(--paper-ink); border-radius:14px; position:relative; box-shadow:inset 0 0 0 3px var(--paper-ink), inset 0 0 0 7px var(--cream), inset 0 0 0 9px var(--magenta)}
+.corner{position:absolute; width:34px; height:34px}
+.corner.tl{left:12px; top:12px} .corner.tr{right:12px; top:12px} .corner.bl{left:12px; bottom:12px} .corner.br{right:12px; bottom:12px}
+
+.title-plate .plate-in{padding:44px clamp(20px, 6vw, 56px) 40px; text-align:center; display:grid; gap:10px; justify-items:center}
+.dhonnobad{font-family:var(--f-bangla); font-size:clamp(3rem, 13vw, 5.2rem); line-height:1.1; color:var(--red); text-shadow:3px 3px 0 var(--marigold); animation:swing 3.2s ease-in-out infinite; transform-origin:50% 0}
+.dhonnobad-sub{font-family:var(--f-label); font-weight:700; letter-spacing:.2em; font-size:.78rem; color:var(--paper-muted)}
+h1{font-size:clamp(1.7rem, 5.6vw, 2.6rem); color:var(--paper-ink)}
+h1 em{font-style:normal; color:var(--magenta)}
+.title-plate .lede{color:var(--paper-muted); font-size:1.05rem; max-width:34ch}
+
+/* scene */
+.ride{display:grid; gap:14px}
+.scene{border-radius:16px; overflow:hidden; border:3px solid var(--marigold); background:#F9D9B5; cursor:pointer; max-width:100%}
+.scene svg{display:block; width:100%; height:auto}
+.moving #rkBody{animation:bump .18s ease-in-out infinite}
+.tags text{font-family:var(--f-display)}
+#sun.glow{animation:glow 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center}
+
+.postcard{background:var(--cream); color:var(--paper-ink); border-radius:6px; padding:16px 18px 18px; display:grid; gap:10px; position:relative; box-shadow:6px 6px 0 var(--magenta)}
+.pc-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; border-bottom:2px dashed #D9C6A4; padding-bottom:8px}
+.pc-place{font-family:var(--f-bangla); font-size:1.5rem; color:var(--red); line-height:1.2}
+.pc-place span{font-family:var(--f-label); font-weight:800; font-size:.85rem; letter-spacing:.14em; color:var(--paper-ink); margin-left:8px}
+.pc-count{font-family:var(--f-label); font-weight:700; color:var(--paper-muted); font-variant-numeric:tabular-nums}
+.say{font-size:1.1rem; min-height:3.6em}
+.say.pop{animation:pop .35s ease}
+.btn{justify-self:start; font-family:var(--f-display); font-size:1.15rem; color:var(--paper-ink); background:var(--marigold); border:0; border-radius:999px; padding:12px 24px; cursor:pointer; box-shadow:0 4px 0 #B87D0F; transition:transform .1s, box-shadow .1s}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 #B87D0F}
+.btn:disabled{opacity:.6; cursor:default}
+.btn:focus-visible,.phrase:focus-visible{outline:3px solid var(--cyan); outline-offset:3px}
+
+/* passport */
+.sec-head{display:grid; gap:6px; margin-bottom:18px}
+.eyebrow{font-family:var(--f-label); font-weight:800; letter-spacing:.16em; font-size:.78rem; color:var(--marigold)}
+.sec-head h2{font-size:clamp(1.6rem, 5vw, 2.1rem)}
+.sec-head p{color:var(--muted); max-width:60ch}
+.passport{background:#E9E2CC; color:var(--paper-ink); border-radius:10px; padding:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:16px; box-shadow:inset 0 0 0 1px #CFC4A6; background-image:repeating-linear-gradient(0deg, transparent 0 18px, rgba(122,100,80,.08) 18px 19px)}
+.stamp{aspect-ratio:1; max-width:100%; display:grid; place-items:center; text-align:center; border-radius:50%; border:2px dashed #B9AC8C; color:#B9AC8C; font-family:var(--f-label); font-weight:700; font-size:.8rem; padding:10px; line-height:1.3; transition:transform .45s cubic-bezier(.3,1.6,.5,1), color .2s, border-color .2s}
+.stamp .bn{font-family:var(--f-bangla); font-size:1.35rem; line-height:1.15; display:block}
+.stamp .lbl{letter-spacing:.12em; font-size:.68rem; display:block}
+.stamp.rect{border-radius:10px}
+.stamp.on{border-style:double; border-width:5px; color:var(--c); border-color:var(--c); transform:rotate(var(--r))}
+.stamp:not(.on) .bn,.stamp:not(.on) .lbl{opacity:.55}
+
+/* where the rubber goes */
+.goes{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px}
+.go-card{background:var(--bg-2); border:1px solid var(--rule); border-radius:14px; padding:18px; display:grid; gap:10px; align-content:start}
+.go-card svg{width:64px; height:64px}
+.go-card h3{font-size:1.35rem}
+.go-card p{color:var(--muted)}
+.go-card .tag{font-family:var(--f-label); font-weight:800; letter-spacing:.14em; font-size:.72rem; color:var(--cyan)}
+
+/* letter */
+.letter .plate-in{padding:44px clamp(22px, 6vw, 56px) 40px}
+.letter h2{font-size:1.6rem; color:var(--magenta); margin-bottom:18px}
+.letter .body{font-family:var(--f-letter); font-size:1.08rem; line-height:2; display:grid; gap:16px; max-width:60ch}
+.letter .sign{font-family:var(--f-letter); font-weight:700; font-size:1.1rem; text-align:right; margin-top:22px}
+.letter .ps{font-family:var(--f-body); color:var(--paper-muted); margin-top:16px; font-size:.98rem}
+
+/* phrasebook */
+.phrases{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px}
+.phrase{font:inherit; color:inherit; text-align:left; cursor:pointer; background:var(--bg-2); border:2px solid var(--rule); border-radius:14px; padding:16px; display:grid; gap:6px; align-content:start; min-height:150px; transition:border-color .2s, background .2s}
+.phrase .bn{font-family:var(--f-bangla); font-size:1.7rem; color:var(--marigold); line-height:1.25}
+.phrase .say-ko{font-family:var(--f-display); font-size:1.05rem}
+.phrase .mean{color:var(--muted); font-size:.95rem}
+.phrase .hint{font-family:var(--f-label); font-weight:700; font-size:.72rem; letter-spacing:.12em; color:var(--cyan)}
+.phrase[aria-pressed="true"]{border-color:var(--marigold); background:#17543F}
+.phrase[aria-pressed="false"] .mean{display:none}
+.phrase[aria-pressed="true"] .hint{display:none}
+
+footer{text-align:center; display:grid; gap:4px}
+footer .bn{font-family:var(--f-bangla); font-size:2rem; color:var(--marigold)}
+footer span{color:var(--muted)}
+
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+
+@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes bump{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+@keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.015)}100%{transform:none}}
+@keyframes glow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){
+  .dhonnobad,.moving #rkBody,#sun.glow,.say.pop{animation:none}
+  .stamp{transition:none}
+}
+@media (max-width:480px){ .passport{grid-template-columns:repeat(2, minmax(0, 1fr)); padding:14px} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="-17 -17 34 34">
+      <g fill="#E5398B"><circle cx="0" cy="-9" r="6"/><circle cx="8.6" cy="-2.8" r="6"/><circle cx="5.3" cy="7.3" r="6"/><circle cx="-5.3" cy="7.3" r="6"/><circle cx="-8.6" cy="-2.8" r="6"/></g>
+      <circle r="5" fill="#FFB627"/><circle r="2" fill="#F42A41"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header class="topbar">
+    <div class="logo-plate"><img src="assets/kumho-logo.svg" alt="금호석유화학 KUMHO PETROCHEMICAL"></div>
+    <span class="chip">BANGLADESH · SR MARKET</span>
+  </header>
+
+  <section class="plate title-plate" aria-labelledby="title-h">
+    <div class="plate-in">
+      <svg class="corner tl" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner tr" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner bl" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner br" aria-hidden="true"><use href="#flower"/></svg>
+      <span class="dhonnobad" lang="bn">ধন্যবাদ</span>
+      <span class="dhonnobad-sub">DHONNOBAD · 고마워요</span>
+      <h1 id="title-h">홍예담 사원님,<br>올 한 해 <em>정말 고마웠어요</em></h1>
+      <p class="lede">다카에서 치타공까지, 같이 달린 2026년 방글라데시 출장 앨범</p>
+    </div>
+  </section>
+
+  <section class="ride" aria-label="릭샤 타고 다시 가 보는 출장길">
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 600 300" role="img" aria-label="릭샤를 타고 다카 거리, 고객사 공장, 치타공 항구, 초록 들판의 붉은 해를 지나가는 장면">
+        <defs>
+          <linearGradient id="skyW" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="3000" y2="0">
+            <stop offset="0" stop-color="#F9D4AE"/><stop offset=".36" stop-color="#F8E1C2"/><stop offset=".44" stop-color="#CFE7F1"/><stop offset=".76" stop-color="#BDE2F4"/><stop offset=".86" stop-color="#FFC799"/><stop offset="1" stop-color="#F59A7C"/>
+          </linearGradient>
+          <pattern id="win" width="12" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="6" height="7" fill="#3A3550" opacity=".35"/></pattern>
+          <pattern id="lungi" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2F6FB3"/><rect width="3" height="6" fill="#1E8A5A" opacity=".75"/><rect width="6" height="2" fill="#FFFFFF" opacity=".3"/></pattern>
+          <symbol id="rkMini" viewBox="-40 -80 110 82" overflow="visible">
+            <circle cx="0" cy="-16" r="16" fill="none" stroke="#3A2F2A" stroke-width="3"/>
+            <circle cx="62" cy="-13" r="13" fill="none" stroke="#3A2F2A" stroke-width="3"/>
+            <path d="M0 -16 L44 -16 L62 -13 M58 -13 L54 -46" stroke="#3A2F2A" stroke-width="3" fill="none"/>
+            <rect x="-20" y="-44" width="38" height="18" rx="3" fill="#27A35A"/>
+            <path d="M-24 -42 Q-28 -76 4 -78 Q16 -78 18 -72 L-6 -44Z" fill="#E5398B"/>
+            <path d="M-20 -52 Q-22 -70 2 -72" stroke="#FFB627" stroke-width="3" fill="none"/>
+          </symbol>
+          <symbol id="cng" viewBox="-6 -50 76 52" overflow="visible">
+            <path d="M4 -12 L4 -38 Q6 -46 16 -46 L54 -46 Q64 -46 66 -36 L68 -12Z" fill="#1E9A55"/>
+            <path d="M14 -42 H40 V-22 H14Z M44 -42 H60 L62 -22 H44Z" fill="#CFE7F1" opacity=".7"/>
+            <path d="M14 -42 V-22 M20 -42 V-22 M26 -42 V-22 M32 -42 V-22" stroke="#145C34" stroke-width="1.4"/>
+            <circle cx="14" cy="-8" r="8" fill="#2A2A2E"/><circle cx="58" cy="-8" r="8" fill="#2A2A2E"/>
+            <circle cx="14" cy="-8" r="3" fill="#9A9AA0"/><circle cx="58" cy="-8" r="3" fill="#9A9AA0"/>
+          </symbol>
+        </defs>
+
+        <g id="world">
+          <rect x="0" y="0" width="3200" height="250" fill="url(#skyW)"/>
+          <g id="genBack"></g>
+
+          <!-- Dhaka sign -->
+          <g transform="translate(372 96)">
+            <rect x="-2" y="44" width="4" height="100" fill="#4A3F3A"/><rect x="118" y="44" width="4" height="100" fill="#4A3F3A"/>
+            <rect width="120" height="48" rx="6" fill="#F42A41" stroke="#FFF3D6" stroke-width="3"/>
+            <text x="60" y="26" text-anchor="middle" font-family="Galada, serif" font-size="22" fill="#FFF3D6">ঢাকা</text>
+            <text x="60" y="41" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="10" fill="#FFB627" letter-spacing="2">DHAKA</text>
+          </g>
+
+          <!-- factories: tyre + footwear -->
+          <g>
+            <rect x="1236" y="150" width="290" height="90" fill="#8FA3B5"/>
+            <path d="M1236 150 L1236 128 L1272 150 L1272 128 L1308 150 L1308 128 L1344 150 L1344 128 L1380 150 L1380 128 L1416 150 L1416 128 L1452 150 L1452 128 L1488 150 L1488 128 L1526 150Z" fill="#6F8496"/>
+            <rect x="1236" y="150" width="290" height="90" fill="url(#win)" opacity=".6"/>
+            <rect x="1480" y="92" width="14" height="40" fill="#6B6B72"/>
+            <g fill="#E4E4E8" opacity=".85"><circle cx="1488" cy="84" r="8"/><circle cx="1498" cy="72" r="10"/><circle cx="1512" cy="60" r="12"/></g>
+            <rect x="1258" y="166" width="112" height="30" rx="4" fill="#1F2A44"/>
+            <text x="1314" y="187" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="16" fill="#FFB627" letter-spacing="2">TYRE CO.</text>
+            <g transform="translate(1540 240)">
+              <g fill="#26262B"><rect x="0" y="-18" width="44" height="18" rx="8"/><rect x="0" y="-37" width="44" height="18" rx="8"/><rect x="0" y="-56" width="44" height="18" rx="8"/><rect x="48" y="-18" width="44" height="18" rx="8"/></g>
+              <g stroke="#55555C" stroke-width="2"><path d="M8 -9 H36 M8 -28 H36 M8 -47 H36 M56 -9 H84"/></g>
+            </g>
+            <rect x="1600" y="168" width="170" height="72" fill="#C9A684"/>
+            <rect x="1600" y="168" width="170" height="72" fill="url(#win)" opacity=".5"/>
+            <path d="M1600 168 L1685 140 L1770 168Z" fill="#A9845F"/>
+            <rect x="1626" y="180" width="118" height="26" rx="4" fill="#E5398B"/>
+            <text x="1685" y="199" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="14" fill="#FFF3D6" letter-spacing="2">FOOTWEAR</text>
+            <g transform="translate(1652 118)">
+              <path d="M0 18 Q2 2 14 2 L22 10 Q36 12 56 16 Q66 18 66 26 L66 30 L0 30Z" fill="#FFF3D6" stroke="#2B1E14" stroke-width="2"/>
+              <rect x="0" y="28" width="66" height="6" rx="3" fill="#2B1E14"/>
+              <path d="M24 12 L30 18 M32 13 L37 19 M40 14 L44 20" stroke="#E5398B" stroke-width="2"/>
+            </g>
+            <g transform="translate(1394 240)">
+              <rect x="-4" y="-6" width="96" height="6" fill="#8A6A44"/>
+              <g fill="#D9A441" stroke="#9C7220" stroke-width="1.2"><rect x="0" y="-26" width="42" height="20" rx="5"/><rect x="46" y="-26" width="42" height="20" rx="5"/><rect x="22" y="-46" width="42" height="20" rx="5"/></g>
+              <g font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="9" fill="#5A3E10" text-anchor="middle"><text x="21" y="-13">SBR</text><text x="67" y="-13">BR</text><text x="43" y="-33">KUMHO</text></g>
+            </g>
+          </g>
+
+          <!-- Chattogram port -->
+          <g>
+            <rect x="1800" y="172" width="600" height="68" fill="#2E86AB"/>
+            <path d="M1800 186 Q1830 182 1860 186 T1920 186 T1980 186 T2040 186 T2100 186 T2160 186 T2220 186 T2280 186 T2340 186 T2400 186" stroke="#7CC3DE" stroke-width="2" fill="none" opacity=".7"/>
+            <g id="genShip"></g>
+            <path d="M1880 196 L2236 196 L2220 232 L1896 232Z" fill="#1F2A44"/>
+            <rect x="1894" y="224" width="328" height="8" fill="#C0392B"/>
+            <rect x="2180" y="170" width="34" height="26" fill="#F3EFE6"/><rect x="2186" y="176" width="22" height="5" fill="#2E86AB"/>
+            <g stroke="#E2473B" stroke-width="5" fill="none"><path d="M2262 240 V112 M2302 240 V112 M2240 112 H2340 M2262 150 H2302"/></g>
+            <path d="M2268 112 V160" stroke="#3A3A40" stroke-width="1.5"/>
+            <g stroke="#E2473B" stroke-width="4" fill="none"><path d="M1826 240 V124 M1858 240 V124 M1806 124 H1880"/></g>
+            <rect x="1800" y="236" width="600" height="6" fill="#77777E"/>
+            <g transform="translate(2060 70)">
+              <rect width="150" height="44" rx="6" fill="#1E9A55" stroke="#FFF3D6" stroke-width="3"/>
+              <text x="75" y="24" text-anchor="middle" font-family="Galada, serif" font-size="19" fill="#FFF3D6">চট্টগ্রাম</text>
+              <text x="75" y="38" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="9" fill="#FFB627" letter-spacing="2">CHATTOGRAM PORT</text>
+            </g>
+            <g stroke="#3A3A40" stroke-width="1.6" fill="none"><path d="M1950 60 q6 -6 12 0 q6 -6 12 0"/><path d="M1990 44 q5 -5 10 0 q5 -5 10 0"/><path d="M2320 70 q5 -5 10 0 q5 -5 10 0"/></g>
+          </g>
+
+          <!-- sunset: red sun over green fields -->
+          <circle id="sun" cx="2630" cy="190" r="52" fill="#F42A41"/>
+          <g id="genField"></g>
+          <g transform="translate(2830 56)">
+            <path d="M0 0 L28 -4 L34 -10 L38 -10 L36 -3 L50 -2 L50 2 L36 3 L38 10 L34 10 L28 4 L0 2Z" fill="#FFFFFF"/>
+            <path d="M-6 1 H-70" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="-150" y="-9" width="80" height="20" rx="3" fill="#FFF3D6"/>
+            <text x="-110" y="5" text-anchor="middle" font-family="Baloo Da 2, sans-serif" font-weight="800" font-size="10" fill="#0B3A2C" letter-spacing="1">SEOUL · 2027</text>
+          </g>
+          <text x="2740" y="112" text-anchor="middle" font-family="Galada, serif" font-size="26" fill="#FFF3D6">আবার দেখা হবে</text>
+
+          <!-- road -->
+          <rect x="0" y="240" width="2400" height="22" fill="#CDB08A"/>
+          <rect x="0" y="260" width="3200" height="4" fill="#E2CFAA"/>
+          <rect x="0" y="264" width="3200" height="36" fill="#5A4E46"/>
+          <line x1="0" y1="283" x2="3200" y2="283" stroke="#EFE6D2" stroke-width="2.5" stroke-dasharray="22 18"/>
+          <g id="genFront"></g>
+        </g>
+
+        <!-- our rickshaw (stays centered; the world moves) -->
+        <g id="rickshaw" transform="translate(230 286)">
+          <g id="rkBody">
+            <path id="legFar" d="M68 -50 L72 -32 L58 -20" stroke="#6B4226" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="rw"><circle cx="0" cy="-22" r="22" fill="none" stroke="#2B2B30" stroke-width="4"/><g stroke="#9A9AA0" stroke-width="1.2"><path d="M0 -42 V-2 M-20 -22 H20 M-14 -36 L14 -8 M14 -36 L-14 -8"/></g><circle cx="0" cy="-22" r="3" fill="#E5398B"/></g>
+            <g id="fw"><circle cx="94" cy="-18" r="18" fill="none" stroke="#2B2B30" stroke-width="4"/><g stroke="#9A9AA0" stroke-width="1.2"><path d="M94 -34 V-2 M78 -18 H110 M83 -29 L105 -7 M105 -29 L83 -7"/></g><circle cx="94" cy="-18" r="2.5" fill="#FFB627"/></g>
+            <path d="M0 -22 L30 -26 L62 -20 L94 -18 M62 -20 L70 -52 M94 -18 L86 -62 M80 -62 L92 -62" stroke="#3A2F2A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <rect x="64" y="-55" width="14" height="4" rx="2" fill="#2B1E14"/>
+            <circle cx="90" cy="-58" r="3" fill="#FFD34D"/>
+            <rect x="-30" y="-46" width="58" height="22" rx="4" fill="#27A35A"/>
+            <rect x="-30" y="-46" width="58" height="5" fill="#FFB627"/>
+            <use href="#flower" x="-14" y="-40" width="14" height="14"/>
+            <use href="#flower" x="4" y="-40" width="14" height="14"/>
+            <rect x="26" y="-30" width="22" height="4" rx="2" fill="#5A4E46"/>
+            <rect x="-24" y="-70" width="16" height="26" rx="5" fill="#FFFFFF"/>
+            <circle cx="-16" cy="-78" r="9" fill="#F1C9A0"/><path d="M-25 -80 Q-16 -92 -7 -80 Q-12 -86 -25 -80Z" fill="#2B1E14"/>
+            <rect x="-4" y="-68" width="16" height="24" rx="5" fill="#2F6FB3"/>
+            <circle cx="4" cy="-76" r="9" fill="#F1C9A0"/><path d="M-5 -78 Q4 -90 13 -78 Q8 -84 -5 -78Z" fill="#2B1E14"/>
+            <path d="M-1 -77 H9" stroke="#2B1E14" stroke-width="2.5"/>
+            <path d="M-34 -50 Q-40 -104 -2 -108 Q16 -110 22 -100 L-14 -52Z" fill="#E5398B"/>
+            <path d="M-30 -56 Q-34 -96 -2 -100 M-24 -58 Q-26 -90 -2 -92" stroke="#FFB627" stroke-width="3" fill="none"/>
+            <g fill="#27C3D9"><circle cx="-36" cy="-60" r="3"/><circle cx="-38" cy="-74" r="3"/><circle cx="-36" cy="-88" r="3"/></g>
+            <g fill="#F42A41"><circle cx="-36" cy="-67" r="2.4"/><circle cx="-37" cy="-81" r="2.4"/><circle cx="-33" cy="-95" r="2.4"/></g>
+            <g id="crank"><circle cx="62" cy="-20" r="4" fill="#3A2F2A"/></g>
+            <path d="M68 -50 L76 -76" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+            <path d="M74 -72 L89 -60" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="79" cy="-85" r="7" fill="#8D5524"/>
+            <path d="M72 -88 H86" stroke="#F42A41" stroke-width="3.5"/>
+            <path id="legNear" d="M68 -50 L74 -32 L66 -16" stroke="#8D5524" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 -56 L77 -56 L80 -40 L58 -40Z" fill="url(#lungi)"/>
+          </g>
+          <g class="tags">
+            <path d="M-16 -112 L-16 -94" stroke="#2B1E14" stroke-width="1"/>
+            <rect x="-30" y="-128" width="28" height="16" rx="4" fill="#FFF3D6" stroke="#2B1E14" stroke-width="1"/>
+            <text x="-16" y="-115" text-anchor="middle" font-size="11" fill="#2B1E14">나</text>
+            <path d="M18 -120 L8 -90" stroke="#2B1E14" stroke-width="1"/>
+            <rect x="0" y="-136" width="44" height="16" rx="4" fill="#FFB627" stroke="#2B1E14" stroke-width="1"/>
+            <text x="22" y="-123" text-anchor="middle" font-size="11" fill="#2B1E14">예담 씨</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="postcard">
+      <div class="pc-head">
+        <span class="pc-place" id="pcPlace" lang="bn">ঢাকা<span>DHAKA</span></span>
+        <span class="pc-count" id="pcCount">1 / 5</span>
+      </div>
+      <p class="say" id="say" aria-live="polite">다카에 내리자마자 쏟아지던 경적 소리, 끝없이 이어지던 릭샤 행렬. 아직도 귀에 생생하죠?</p>
+      <button class="btn" id="go" type="button">트링트링! 다음 장소로</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="pp-h">
+    <div class="sec-head">
+      <span class="eyebrow">PASSPORT · 2026</span>
+      <h2 id="pp-h">우리 출장 여권</h2>
+      <p>릭샤가 한 곳에 도착할 때마다 도장이 하나씩 찍혀요.</p>
+    </div>
+    <div class="passport">
+      <div class="stamp on" data-i="0" style="--c:#C0392B; --r:-8deg"><span><span class="bn" lang="bn">ঢাকা</span><span class="lbl">DHAKA · ARRIVAL</span></span></div>
+      <div class="stamp rect" data-i="1" style="--c:#1D6FB8; --r:6deg"><span><span class="bn" lang="bn">রিকশা</span><span class="lbl">RICKSHAW RIDE</span></span></div>
+      <div class="stamp" data-i="2" style="--c:#7A3EA8; --r:-5deg"><span><span class="lbl">TYRE · FOOTWEAR</span><span class="lbl">CUSTOMER VISIT</span></span></div>
+      <div class="stamp rect" data-i="3" style="--c:#14805A; --r:9deg"><span><span class="bn" lang="bn">চট্টগ্রাম</span><span class="lbl">CHATTOGRAM</span></span></div>
+      <div class="stamp" data-i="4" style="--c:#D4372A; --r:-12deg"><span><span class="bn" lang="bn">ধন্যবাদ</span><span class="lbl">2026 COMPLETE</span></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="goes-h">
+    <div class="sec-head">
+      <span class="eyebrow">WHERE OUR RUBBER GOES</span>
+      <h2 id="goes-h">우리가 보낸 고무는 지금</h2>
+    </div>
+    <div class="goes">
+      <article class="go-card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#26262B"/><circle cx="32" cy="32" r="14" fill="#9A9AA0"/><circle cx="32" cy="32" r="5" fill="#FFB627"/><g stroke="#45454C" stroke-width="3"><path d="M32 4 V12 M32 52 V60 M4 32 H12 M52 32 H60 M12 12 L18 18 M46 46 L52 52 M52 12 L46 18 M12 52 L18 46"/></g></svg>
+        <span class="tag">TYRE</span>
+        <h3>방글라데시를 굴러가는 타이어</h3>
+        <p>트럭과 버스, 그리고 어쩌면 우리가 탔던 그 릭샤 바퀴까지. 지금 이 순간에도 방글라데시 도로 어딘가를 굴러가고 있을 거예요.</p>
+      </article>
+      <article class="go-card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 40 Q6 18 18 18 L28 28 Q44 30 56 34 Q62 36 62 44 L62 48 L4 48Z" fill="#FFF3D6"/><rect x="4" y="46" width="58" height="8" rx="4" fill="#E5398B"/><path d="M26 28 L32 34 M34 29 L39 35 M42 31 L46 37" stroke="#0B3A2C" stroke-width="2.5"/></svg>
+        <span class="tag">FOOTWEAR</span>
+        <h3>세계를 걷는 신발 밑창</h3>
+        <p>방글라데시 공장에서 만든 신발은 세계 곳곳으로 나가요. 누군가 오늘 신고 걷는 그 밑창 어딘가에 우리 고무가 들어 있어요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="plate letter" aria-labelledby="letter-h">
+    <div class="plate-in">
+      <svg class="corner tl" aria-hidden="true"><use href="#flower"/></svg>
+      <svg class="corner tr" aria-hidden="true"><use href="#flower"/></svg>
+      <h2 id="letter-h">예담 씨에게</h2>
+      <div class="body">
+        <p>올 한 해 정말 고마웠어요.</p>
+        <p>방글라데시라는 아직 낯선 시장을 맡아서 타이어 회사와 신발 회사를 하나씩 찾아다니는 일, 쉽지만은 않았죠. 그래도 예담 씨가 옆에 있어서 매번 한 걸음씩 더 갈 수 있었어요.</p>
+        <p>다카의 복잡한 거리, 치타공까지 이어진 긴 길, 그리고 둘이 나란히 탔던 릭샤. 시간이 지나도 오래 기억에 남을 것 같아요. 출장이 여행처럼 기억되는 건 같이 간 사람이 예담 씨였기 때문이라고 생각해요.</p>
+        <p>지금도 방글라데시 어딘가에서는 우리가 보낸 고무로 만든 타이어가 굴러가고, 누군가는 그 신발을 신고 걷고 있겠죠. 그 생각을 하면 올해 우리가 한 일이 꽤 멋지게 느껴져요.</p>
+        <p>내년에도 잘 부탁해요.</p>
+      </div>
+      <p class="sign">2026년 12월, 주신 드림</p>
+      <p class="ps">P.S. 다음 출장 릭샤 값은 제가 낼게요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ph-h">
+    <div class="sec-head">
+      <span class="eyebrow">BANGLA PHRASEBOOK</span>
+      <h2 id="ph-h">다음 출장을 위한 벵골어 세 마디</h2>
+      <p>카드를 누르면 뜻이 나와요.</p>
+    </div>
+    <div class="phrases">
+      <button class="phrase" id="ph1" type="button" aria-pressed="false"><span class="bn" lang="bn">ধন্যবাদ</span><span class="say-ko">돈노바드</span><span class="mean">고마워요. 올해 예담 씨에게 제일 하고 싶은 말.</span><span class="hint">TAP · 뜻 보기</span></button>
+      <button class="phrase" id="ph2" type="button" aria-pressed="false"><span class="bn" lang="bn">কত টাকা?</span><span class="say-ko">코토 타카?</span><span class="mean">얼마예요? 릭샤 타기 전에 꼭 필요한 말.</span><span class="hint">TAP · 뜻 보기</span></button>
+      <button class="phrase" id="ph3" type="button" aria-pressed="false"><span class="bn" lang="bn">আবার দেখা হবে</span><span class="say-ko">아바르 데카 호베</span><span class="mean">또 만나요. 2027년 방글라에서, 또 같이.</span><span class="hint">TAP · 뜻 보기</span></button>
+    </div>
+  </section>
+
+  <footer>
+    <span class="bn" lang="bn">আবার দেখা হবে</span>
+    <span>2027년에도 같이 달려요.</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+
+  /* ---------- build repeated scenery ---------- */
+  const back = $('#genBack'), front = $('#genFront'), field = $('#genField'), ship = $('#genShip');
+  // Dhaka towers
+  [[0,64,120,'#E8B4A0'],[66,58,150,'#9FC5C0'],[126,70,105,'#F2D17A'],[198,52,165,'#C9A7D9'],[252,66,128,'#E59D7A'],[320,46,142,'#A8C98B'],[500,56,158,'#8FB8DE'],[558,84,124,'#EBC48E']]
+    .forEach(([x, w, h, c]) => {
+      el('rect', { x, y: 240 - h, width: w, height: h, fill: c }, back);
+      el('rect', { x, y: 240 - h, width: w, height: h, fill: 'url(#win)' }, back);
+      el('rect', { x: x + 10, y: 240 - h - 9, width: 14, height: 9, rx: 2, fill: '#3B3B44' }, back);
+    });
+  // street shops with signs
+  [[650,'চা','#E5398B','#FFF3D6'],[790,'মিষ্টি','#27A35A','#FFF3D6'],[930,'TEA · CHA','#FFB627','#2B1E14'],[1060,'রিকশা','#2F6FB3','#FFF3D6']]
+    .forEach(([x, t, c, tc], i) => {
+      const h = [96, 112, 88, 104][i];
+      el('rect', { x, y: 240 - h, width: 120, height: h, fill: ['#F0C9A4','#BFD9C4','#E8B9C9','#C9D3EC'][i] }, back);
+      el('rect', { x, y: 240 - h, width: 120, height: h - 40, fill: 'url(#win)' }, back);
+      el('rect', { x: x + 10, y: 200, width: 100, height: 40, fill: '#6B6B72' }, back);
+      for (let k = 0; k < 8; k++) el('line', { x1: x + 10, x2: x + 110, y1: 204 + k * 4.6, y2: 204 + k * 4.6, stroke: '#8A8A92', 'stroke-width': 1 }, back);
+      el('rect', { x: x + 14, y: 176, width: 92, height: 22, rx: 3, fill: c }, back);
+      const tx = el('text', { x: x + 60, y: 193, 'text-anchor': 'middle', 'font-size': /[A-Z]/.test(t) ? 11 : 16, fill: tc, 'font-family': /[A-Z]/.test(t) ? 'Baloo Da 2, sans-serif' : 'Galada, serif', 'font-weight': 800 }, back);
+      tx.textContent = t;
+    });
+  // tangled Dhaka power lines
+  const poles = [110, 360, 610, 860, 1110];
+  poles.forEach(x => el('rect', { x: x - 2, y: 86, width: 4, height: 154, fill: '#4A3F3A' }, back));
+  for (let i = 0; i < poles.length - 1; i++) {
+    for (let k = 0; k < 6; k++) {
+      const y1 = 92 + k * 5, y2 = 90 + ((k * 7) % 6) * 5, sag = 18 + ((k * 13 + i * 7) % 26);
+      el('path', { d: `M${poles[i]} ${y1} Q${(poles[i] + poles[i + 1]) / 2} ${Math.max(y1, y2) + sag} ${poles[i + 1]} ${y2}`, stroke: '#2B2522', 'stroke-width': 1.2, fill: 'none', opacity: .75 }, back);
+    }
+  }
+  // background rickshaws and CNGs on the sidewalk
+  [[40,'rk'],[290,'cng'],[470,'rk'],[720,'rk'],[880,'cng'],[1010,'rk'],[1180,'rk']].forEach(([x, k]) => {
+    if (k === 'rk') el('use', { href: '#rkMini', x: x - 22, y: 205, width: 60, height: 45 }, front);
+    else el('use', { href: '#cng', x, y: 214, width: 52, height: 36 }, front);
+  });
+  // container ship stacks
+  const cols = ['#E2473B','#FFB627','#2F6FB3','#27A35A','#E5398B','#27C3D9','#F3EFE6'];
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) {
+    const x = 1902 + i * 30, y = 182 - r * 14;
+    el('rect', { x, y, width: 28, height: 13, fill: cols[(i * 3 + r * 5) % cols.length], stroke: '#1F2A44', 'stroke-width': .8 }, ship);
+  }
+  el('rect', { x: 1992, y: 154, width: 88, height: 14, fill: '#FFF3D6', stroke: '#1F2A44', 'stroke-width': .8 }, ship);
+  const kt = el('text', { x: 2036, y: 165, 'text-anchor': 'middle', 'font-family': 'Baloo Da 2, sans-serif', 'font-weight': 800, 'font-size': 10, fill: '#C0392B', 'letter-spacing': 2 }, ship);
+  kt.textContent = 'KUMHO';
+  const tag = el('g', { transform: 'translate(2036 128)' }, ship);
+  el('rect', { x: -40, y: -11, width: 80, height: 18, rx: 9, fill: '#E5398B' }, tag);
+  el('path', { d: 'M-5 7 L0 16 L5 7Z', fill: '#E5398B' }, tag);
+  const tt = el('text', { x: 0, y: 3, 'text-anchor': 'middle', 'font-family': 'Do Hyeon, sans-serif', 'font-size': 11, fill: '#FFF3D6' }, tag);
+  tt.textContent = '우리 고무 도착!';
+  // paddy fields + palms
+  el('rect', { x: 2400, y: 190, width: 800, height: 74, fill: '#0B7A55' }, field);
+  for (let k = 0; k < 9; k++) el('line', { x1: 2400, x2: 3200, y1: 196 + k * 7.5, y2: 196 + k * 7.5, stroke: '#2FA36F', 'stroke-width': 1.4, 'stroke-dasharray': `${4 + k} ${3 + k % 3}`, opacity: .8 }, field);
+  [[2470, 1],[2880, -1],[2985, 1],[3110, -1]].forEach(([x, d]) => {
+    el('path', { d: `M${x} 214 Q${x + d * 8} 160 ${x + d * 3} 120`, stroke: '#2B1E14', 'stroke-width': 5, fill: 'none' }, field);
+    [[-34, -8], [-20, 14], [26, 12], [34, -10], [4, -24]].forEach(([fx, fy]) =>
+      el('path', { d: `M${x + d * 3} 120 Q${x + d * 3 + fx * .6} ${120 + fy - 12} ${x + d * 3 + fx} ${120 + fy + 6}`, stroke: '#0E4D36', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, field));
+  });
+
+  /* ---------- the ride ---------- */
+  const world = $('#world'), scene = $('#scene svg'), rw = $('#rw'), fw = $('#fw'), crank = $('#crank');
+  const legNear = $('#legNear'), legFar = $('#legFar'), sun = $('#sun');
+  const go = $('#go'), say = $('#say'), pcPlace = $('#pcPlace'), pcCount = $('#pcCount');
+  const stamps = [...document.querySelectorAll('.stamp')];
+  const STOPS = [0, 600, 1200, 1800, 2400];
+  const PLACES = [
+    ['ঢাকা', 'DHAKA'], ['রিকশা', 'RICKSHAW'], ['', 'TYRE · FOOTWEAR'], ['চট্টগ্রাম', 'CHATTOGRAM'], ['ধন্যবাদ', 'THANK YOU']
+  ];
+  const MSGS = [
+    '다카에 내리자마자 쏟아지던 경적 소리, 끝없이 이어지던 릭샤 행렬. 아직도 귀에 생생하죠?',
+    '그리고 릭샤! 덜컹덜컹 흔들리는 좁은 자리에 나란히 앉아 다카 거리를 달리던 그 순간이 이번 출장의 명장면이에요.',
+    '타이어 회사, 신발 회사 고객들을 만나러 다닌 날들. 낯선 곳에서도 옆에 예담 씨가 있어서 든든했어요.',
+    '우리 합성고무가 바다를 건너 들어오는 항구 도시, 치타공까지 같이 달렸죠.',
+    '초록 들판 위의 붉은 해. 방글라데시 국기 같은 이 풍경처럼, 올해 우리 시장도 조금씩 물들었어요. 고마워요, 예담 씨!'
+  ];
+  const BTN = ['트링트링! 다음 장소로', '트링트링! 다음 장소로', '트링트링! 다음 장소로', '트링트링! 마지막 장소로', '처음부터 다시 타기'];
+  let stage = 0, cam = 0, busy = false, ac = null;
+
+  function knee(hx, hy, fx, fy, L1, L2) {
+    const dx = fx - hx, dy = fy - hy;
+    const d = Math.min(Math.hypot(dx, dy), L1 + L2 - .01);
+    const a = Math.atan2(dy, dx);
+    const c = (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d);
+    const ang = a - Math.acos(Math.max(-1, Math.min(1, c)));
+    return [hx + L1 * Math.cos(ang), hy + L1 * Math.sin(ang)];
+  }
+  function legPath(theta) {
+    const fx = 62 + 9 * Math.cos(theta), fy = -20 + 9 * Math.sin(theta);
+    const [kx, ky] = knee(68, -50, fx, fy, 19, 19);
+    return `M68 -50 L${kx.toFixed(1)} ${ky.toFixed(1)} L${fx.toFixed(1)} ${fy.toFixed(1)}`;
+  }
+  function place(x) {
+    cam = x;
+    world.setAttribute('transform', `translate(${(-x).toFixed(1)} 0)`);
+    rw.setAttribute('transform', `rotate(${(x / 22 * 57.3).toFixed(0)} 0 -22)`);
+    fw.setAttribute('transform', `rotate(${(x / 18 * 57.3).toFixed(0)} 94 -18)`);
+    const th = x / 9;
+    legNear.setAttribute('d', legPath(th));
+    legFar.setAttribute('d', legPath(th + Math.PI));
+  }
+  function tween(dur, fn) {
+    return new Promise(res => {
+      if (reduce || dur <= 0) { fn(1); res(); return; }
+      const t0 = performance.now();
+      const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const step = now => { const t = Math.min(1, (now - t0) / dur); fn(ease(t)); t < 1 ? requestAnimationFrame(step) : res(); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function audio() {
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+    return ac;
+  }
+  function tone(freq, start, len, type, vol) {
+    if (!ac) return;
+    const t = ac.currentTime + start, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + .02);
+  }
+  const bell = () => { for (let i = 0; i < 2; i++) for (let k = 0; k < 5; k++) { tone(2350, i * .32 + k * .035, .22, 'sine', .07); tone(3120, i * .32 + k * .035, .16, 'sine', .03); } };
+  const stampSound = () => { tone(140, 0, .12, 'triangle', .3); tone(90, .02, .14, 'sine', .25); };
+  const cheer = () => [392, 494, 587, 784, 988].forEach((f, i) => tone(f, i * .12, .4, 'triangle', .12));
+
+  function show() {
+    const [bn, en] = PLACES[stage];
+    pcPlace.innerHTML = '';
+    if (bn) pcPlace.append(bn);
+    const s = document.createElement('span'); s.textContent = en; if (!bn) s.style.marginLeft = '0'; pcPlace.append(s);
+    pcCount.textContent = `${stage + 1} / 5`;
+    say.textContent = MSGS[stage];
+    say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
+    go.textContent = BTN[stage];
+    stamps.forEach((st, i) => st.classList.toggle('on', i <= stage));
+    sun.classList.toggle('glow', stage === 4);
+  }
+
+  async function ride() {
+    if (busy) return;
+    audio(); busy = true; go.disabled = true;
+    bell();
+    if (stage === 4) {
+      stage = 0;
+      await tween(1600, e => place(STOPS[4] * (1 - e)));
+      show(); busy = false; go.disabled = false; return;
+    }
+    const from = cam, to = STOPS[stage + 1];
+    scene.classList.add('moving');
+    await tween(2300, e => place(from + (to - from) * e));
+    scene.classList.remove('moving');
+    stage++;
+    show(); stampSound();
+    if (stage === 4) { cheer(); confetti(); }
+    busy = false; go.disabled = false;
+  }
+  go.addEventListener('click', ride);
+  $('#scene').addEventListener('click', ride);
+
+  /* phrasebook */
+  document.querySelectorAll('.phrase').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  }));
+
+  /* confetti: marigold petals and flag colors */
+  const cv = $('#fx'), cx = cv.getContext('2d');
+  let parts = [], raf = 0;
+  function confetti() {
+    if (reduce) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const palette = ['#FFB627', '#FFB627', '#F4A300', '#F42A41', '#1E9A55', '#E5398B'];
+    for (let i = 0; i < 120; i++) parts.push({
+      x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .4,
+      vx: (Math.random() - .5) * 2, vy: 1.4 + Math.random() * 2.4, r: 4 + Math.random() * 5,
+      rot: Math.random() * 6.3, vr: (Math.random() - .5) * .18, c: palette[i % palette.length], sway: Math.random() * 6.3
+    });
+    if (!raf) raf = requestAnimationFrame(draw);
+  }
+  function draw() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(q => q.y < innerHeight + 30);
+    for (const q of parts) {
+      q.sway += .05; q.x += q.vx + Math.sin(q.sway) * .6; q.y += q.vy; q.rot += q.vr;
+      cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot); cx.fillStyle = q.c;
+      cx.beginPath(); cx.ellipse(0, 0, q.r, q.r * .55, 0, 0, 6.283); cx.fill();
+      cx.restore();
+    }
+    if (parts.length) raf = requestAnimationFrame(draw); else { raf = 0; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  place(0); show();
+})();
+</script>
+</body>
+</html>

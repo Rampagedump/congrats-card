@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진상원 SALES FORCE CHAMPION</title>
+<meta name="description" content="금호석유화학 해외고무3팀 진상원 사원의 SALES FORCE CHAMPION 수상을 축하합니다. 해외고무3팀 동료 일동">
+<meta property="og:title" content="진상원 사원, SALES FORCE CHAMPION 수상을 축하합니다!">
+<meta property="og:description" content="금호석유화학 해외고무3팀 동료 일동이 보내는 축하 카드">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06284F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M18 10h28v10a14 14 0 0 1-28 0z' fill='%23E8A800'/%3E%3Cpath d='M28 34h8v10h8v8H20v-8h8z' fill='%23E8A800'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one phone-width column of cards: champion hero → sales path → desk scene → opportunity record → team post. */
+:root {
+  --bg: #EAF4FD;
+  --surface: #FFFFFF;
+  --surface-2: #F3F8FD;
+  --scene: #DCEBF8;
+  --ink: #0B1F33;
+  --muted: #50657A;
+  --line: #D6E3EF;
+  --brand: #0B6BCB;
+  --navy: #06284F;
+  --gold: #E8A800;
+  --gold-soft: #FFF1C2;
+  --green: #2E844A;
+  --green-soft: #DDF3E4;
+  --on-hero: #FFFFFF;
+  --f-latin: "Archivo Black", "Arial Black", sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #061626; --surface: #0C2340; --surface-2: #102B4D; --scene: #0F2A48;
+  --ink: #E8F1FB; --muted: #9DB2C8; --line: #1E3A5E; --brand: #4BA3F2; --navy: #031A33;
+  --gold: #F5C242; --gold-soft: #3A2E0A; --green: #4CC27A; --green-soft: #12351F;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #061626;
+    --surface: #0C2340;
+    --surface-2: #102B4D;
+    --scene: #0F2A48;
+    --ink: #E8F1FB;
+    --muted: #9DB2C8;
+    --line: #1E3A5E;
+    --brand: #4BA3F2;
+    --navy: #031A33;
+    --gold: #F5C242;
+    --gold-soft: #3A2E0A;
+    --green: #4CC27A;
+    --green-soft: #12351F;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+
+.sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.sky span {
+  position: absolute; width: 180px; height: 60px; border-radius: 999px;
+  background: var(--surface); opacity: .55;
+  animation: drift 60s linear infinite;
+}
+.sky span::before, .sky span::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+.sky span::before { width: 80px; height: 80px; left: 26px; top: -40px; }
+.sky span::after { width: 60px; height: 60px; left: 90px; top: -28px; }
+.sky .c1 { top: 12%; left: -200px; }
+.sky .c2 { top: 48%; left: -200px; transform: scale(.7); animation-duration: 80s; animation-delay: -40s; }
+.sky .c3 { top: 80%; left: -200px; transform: scale(.85); animation-duration: 70s; animation-delay: -15s; }
+@keyframes drift { to { translate: calc(100vw + 400px) 0; } }
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 560px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; z-index: 40; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px);
+  width: min(520px, calc(100% - 24px));
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-left: 5px solid var(--green); border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(6, 40, 79, .22);
+  transform: translate(-50%, -160%);
+  transition: transform .5s cubic-bezier(.2, 1.2, .4, 1);
+}
+.toast.show { transform: translate(-50%, 0); }
+.toast svg { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+.toast p { margin: 0; font-size: 14px; line-height: 1.45; min-width: 0; }
+.toast strong { display: block; font-size: 12px; color: var(--green); letter-spacing: .04em; }
+.toast button { flex: none; margin-left: auto; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(0, 161, 224, .45), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(232, 168, 0, .28), transparent 50%),
+    linear-gradient(160deg, #06284F 0%, #0B4F9C 100%);
+  color: var(--on-hero);
+  padding: 26px 22px 28px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: sheen 5s ease-in-out 1.2s infinite;
+}
+@keyframes sheen { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
+.from { margin: 0; font-size: 13px; letter-spacing: .04em; color: rgba(255, 255, 255, .78); }
+.sf-logo { width: 116px; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25)); animation: float 3.6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+h1 { margin: 4px 0 0; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 400; }
+.award { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.award .sf { font-family: var(--f-latin); font-size: clamp(26px, 7.4vw, 40px); letter-spacing: .02em; }
+.award .champ {
+  position: relative;
+  font-family: var(--f-latin); font-size: clamp(40px, 12vw, 66px); letter-spacing: .01em;
+  background: linear-gradient(100deg, #E8A800 0%, #FFE9A3 40%, #FFF8DE 50%, #FFE9A3 60%, #E8A800 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 3.2s linear infinite;
+  padding: 0 .1em;
+}
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.laurel { display: flex; align-items: center; gap: 6px; }
+.laurel svg { width: 34px; height: 64px; flex: none; }
+.laurel svg.r { transform: scaleX(-1); }
+.who { font-size: clamp(34px, 10vw, 50px); font-weight: 900; letter-spacing: -.01em; line-height: 1.1; }
+.who small { font-size: .5em; font-weight: 700; margin-left: .2em; opacity: .85; }
+.team {
+  margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px; padding: 5px 14px;
+}
+
+/* ---------- path ---------- */
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.path li {
+  position: relative; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  background: var(--surface-2); color: var(--muted);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+  transition: background .3s, color .3s;
+}
+.path li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 8px 0 0 8px; }
+.path li:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); border-radius: 0 8px 8px 0; font-size: 12px; }
+.path li.cur { background: var(--brand); color: #FFFFFF; }
+.path li.done { background: #0B4F9C; color: #FFFFFF; }
+.path li.done::before { content: "✓"; margin-right: 3px; }
+.path li.won { background: var(--green); color: #FFFFFF; animation: wonpop .5s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes wonpop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.path-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.path-note b { color: var(--green); }
+
+/* ---------- scene ---------- */
+.scene { padding: 0; overflow: hidden; }
+.scene-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 20px 0; }
+.scene-head .eyebrow { margin: 0; }
+.stage { position: relative; background: var(--scene); margin-top: 12px; }
+.stage svg.desk { display: block; width: 100%; height: auto; }
+.notif-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.notif {
+  position: absolute; left: 50%; top: 46%;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  background: #FFFFFF; color: #0B1F33;
+  border: 1px solid #D6E3EF; border-radius: 999px;
+  padding: 5px 11px 5px 7px;
+  box-shadow: 0 6px 16px rgba(6, 40, 79, .18);
+  animation: fly 2.8s ease-out forwards;
+}
+.notif i { width: 16px; height: 16px; border-radius: 50%; background: #2E844A; color: #FFFFFF; font-style: normal; font-size: 10px; display: grid; place-items: center; }
+.notif.won { background: #2E844A; color: #FFFFFF; border-color: #2E844A; }
+.notif.won i { background: #FFFFFF; color: #2E844A; }
+@keyframes fly {
+  0% { transform: translate(-50%, 0) scale(.5); opacity: 0; }
+  14% { transform: translate(calc(-50% + var(--tx) * .2), -14px) scale(1); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--tx)), -150px) scale(.96); opacity: 0; }
+}
+.tadak {
+  position: absolute; font-size: 12px; font-weight: 900; color: var(--brand);
+  left: 14%; top: 64%; transform: rotate(-12deg);
+  animation: tadak .5s steps(2) infinite;
+}
+.tadak.r { left: auto; right: 14%; transform: rotate(12deg); animation-delay: -.25s; }
+@keyframes tadak { 50% { opacity: .25; } }
+.stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.stat { padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat span { font-size: 12px; color: var(--muted); }
+.stat b { font-family: var(--f-mono); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat b small { font-size: 13px; margin-left: 3px; color: var(--muted); font-weight: 500; }
+
+/* desk svg animation hooks */
+.hand-l { animation: type .18s ease-in-out infinite alternate; }
+.hand-r { animation: type .18s ease-in-out infinite alternate-reverse; }
+@keyframes type { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.head { transform-origin: 160px 80px; animation: nod 1.4s ease-in-out infinite; }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(2deg) translateY(1px); } }
+.blink { transform-origin: 160px 56px; animation: blink 4s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.sweat { animation: sweat 2.2s ease-in infinite; }
+@keyframes sweat { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+.steam path { animation: steam 2.4s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: -1.2s; }
+@keyframes steam { 0% { transform: translateY(4px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-10px); opacity: 0; } }
+.bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 2.6s ease-in-out infinite alternate; }
+.bar:nth-child(2) { animation-delay: -.6s; } .bar:nth-child(3) { animation-delay: -1.2s; } .bar:nth-child(4) { animation-delay: -1.8s; }
+@keyframes grow { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+.globe-lines { transform-box: fill-box; transform-origin: center; animation: spinY 3s linear infinite; }
+@keyframes spinY { 0% { transform: scaleX(1); } 50% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+
+/* ---------- record ---------- */
+.rec-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.rec-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--gold); display: grid; place-items: center; }
+.rec-icon svg { width: 24px; height: 24px; }
+.rec-title { min-width: 0; flex: 1; }
+.rec-title span { display: block; font-size: 12px; color: var(--muted); }
+.rec-title b { display: block; font-size: 17px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+.pill { flex: none; font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 4px 10px; }
+.fields { margin: 14px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.fields div { min-width: 0; }
+.fields dt { font-size: 12px; color: var(--muted); }
+.fields dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.fields dd.mono { font-family: var(--f-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fields dd.won { color: var(--green); }
+.meter { height: 6px; border-radius: 3px; background: var(--surface-2); margin-top: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 100%; background: var(--green); transform-origin: 0 50%; animation: fill 1.6s cubic-bezier(.2, .8, .3, 1) .6s both; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ---------- post ---------- */
+.post-head { display: flex; align-items: center; gap: 10px; }
+.avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(160deg, #0B6BCB, #06284F); color: #FFFFFF; display: grid; place-items: center; font-size: 13px; font-weight: 900; }
+.post-head b { display: block; font-size: 15px; }
+.post-head span { font-size: 12px; color: var(--muted); }
+.post-body { margin: 14px 0 0; font-size: 16px; line-height: 1.8; word-break: keep-all; }
+.post-body .mention { color: var(--brand); font-weight: 700; }
+.post-sign { margin: 10px 0 0; font-weight: 700; text-align: right; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.clap {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-weight: 700; font-size: 15px;
+  background: var(--gold); color: #1A1200;
+  border: 0; border-radius: 999px; padding: 10px 18px;
+  cursor: pointer; transition: transform .1s;
+}
+.clap:active { transform: scale(.95); }
+.clap:focus-visible, .toast button:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.clap svg { width: 20px; height: 20px; }
+.clap .n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; background: rgba(0, 0, 0, .12); border-radius: 999px; padding: 0 8px; min-width: 2em; text-align: center; }
+.clap.bump svg { animation: clapbump .35s ease-out; }
+@keyframes clapbump { 40% { transform: scale(1.4) rotate(-12deg); } }
+
+.legal { margin: 4px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+@media (max-width: 400px) {
+  .path li { font-size: 11.5px; }
+  .path li:last-child { font-size: 10.5px; }
+  .path li.done::before { content: ""; margin: 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .toast { transform: translate(-50%, 0); }
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="toast" id="toast" role="status">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="#2E844A"/><circle cx="12" cy="19.5" r="2.2" fill="#2E844A"/></svg>
+  <p><strong>새 알림</strong>Opportunity <b>SALES FORCE CHAMPION 2026</b>의 단계가 <b>Closed Won</b>으로 변경되었습니다.</p>
+  <button type="button" id="toastClose" aria-label="알림 닫기">×</button>
+</div>
+
+<main class="wrap">
+  <section class="hero" aria-label="수상 축하">
+    <p class="from">해외고무3팀 동료 일동이 보내는 축하 카드</p>
+    <img class="sf-logo" src="assets/salesforce-logo.svg" alt="Salesforce 로고" width="116" height="81">
+    <h1>
+      <span class="award">
+        <span class="sf">SALES FORCE</span>
+        <span class="laurel">
+          <svg viewBox="0 0 34 64" aria-hidden="true"><g fill="#E8A800"><path d="M26 62 Q8 44 14 6" fill="none" stroke="#E8A800" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="9" cy="14" rx="4" ry="8" transform="rotate(-20 9 14)"/><ellipse cx="7" cy="27" rx="4" ry="8" transform="rotate(-35 7 27)"/><ellipse cx="9" cy="40" rx="4" ry="8" transform="rotate(-50 9 40)"/><ellipse cx="16" cy="51" rx="4" ry="7.5" transform="rotate(-65 16 51)"/><ellipse cx="19" cy="20" rx="3.4" ry="7" transform="rotate(25 19 20)"/><ellipse cx="20" cy="34" rx="3.4" ry="7" transform="rotate(15 20 34)"/></g></svg>
+          <span class="champ">CHAMPION</span>
+          <svg class="r" viewBox="0 0 34 64" aria-hidden="true"><g fill="#E8A800"><path d="M26 62 Q8 44 14 6" fill="none" stroke="#E8A800" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="9" cy="14" rx="4" ry="8" transform="rotate(-20 9 14)"/><ellipse cx="7" cy="27" rx="4" ry="8" transform="rotate(-35 7 27)"/><ellipse cx="9" cy="40" rx="4" ry="8" transform="rotate(-50 9 40)"/><ellipse cx="16" cy="51" rx="4" ry="7.5" transform="rotate(-65 16 51)"/><ellipse cx="19" cy="20" rx="3.4" ry="7" transform="rotate(25 19 20)"/><ellipse cx="20" cy="34" rx="3.4" ry="7" transform="rotate(15 20 34)"/></g></svg>
+        </span>
+      </span>
+      <span class="who">진상원<small>사원</small></span>
+    </h1>
+    <p class="team">금호석유화학 · 해외고무3팀</p>
+  </section>
+
+  <section class="card" aria-label="수상까지의 단계">
+    <p class="eyebrow">수상까지의 여정</p>
+    <ol class="path" id="path">
+      <li>발굴</li><li>검증</li><li>제안</li><li>협상</li><li>Closed Won</li>
+    </ol>
+    <p class="path-note">기록 하나하나가 쌓여 결국 <b>Closed Won</b>. SALES FORCE CHAMPION 수상을 축하합니다!</p>
+  </section>
+
+  <section class="card scene" aria-label="Salesforce로 열일하는 진상원 사원">
+    <div class="scene-head"><p class="eyebrow">오늘도 열일 중</p></div>
+    <div class="stage">
+      <svg class="desk" viewBox="0 0 320 214" aria-hidden="true">
+        <!-- wall -->
+        <rect x="18" y="16" width="78" height="58" rx="6" fill="#BFDDF7" stroke="#8FB4D6" stroke-width="2"/>
+        <path d="M57 16 V74 M18 45 H96" stroke="#8FB4D6" stroke-width="2"/>
+        <ellipse cx="40" cy="34" rx="12" ry="5" fill="#FFFFFF" opacity=".9"/>
+        <ellipse cx="78" cy="58" rx="10" ry="4" fill="#FFFFFF" opacity=".9"/>
+        <rect x="226" y="14" width="78" height="64" rx="6" fill="#FFFFFF" stroke="#8FB4D6" stroke-width="2"/>
+        <text x="234" y="29" font-family="Archivo Black, sans-serif" font-size="9" fill="#06284F">Q4 PIPELINE</text>
+        <g>
+          <rect class="bar" x="236" y="48" width="10" height="22" rx="2" fill="#7FB8EA"/>
+          <rect class="bar" x="251" y="42" width="10" height="28" rx="2" fill="#4A97DD"/>
+          <rect class="bar" x="266" y="36" width="10" height="34" rx="2" fill="#0B6BCB"/>
+          <rect class="bar" x="281" y="30" width="10" height="40" rx="2" fill="#2E844A"/>
+        </g>
+        <path d="M236 44 L256 38 L271 32 L291 24" fill="none" stroke="#E8A800" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M286 22 L292 23.5 L289 29" fill="none" stroke="#E8A800" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- person -->
+        <g class="head">
+          <rect x="151" y="76" width="18" height="12" fill="#F2C6A5"/>
+          <circle cx="133" cy="56" r="5.5" fill="#F2C6A5" stroke="#3A2A22" stroke-width="1.5"/>
+          <circle cx="187" cy="56" r="5.5" fill="#F2C6A5" stroke="#3A2A22" stroke-width="1.5"/>
+          <ellipse cx="160" cy="54" rx="26" ry="27" fill="#F6D2B8" stroke="#3A2A22" stroke-width="2"/>
+          <path d="M133 52 Q131 24 160 24 Q190 24 187 52 Q181 38 168 40 Q160 32 150 40 Q140 40 133 52 Z" fill="#1F1A24" stroke="#1F1A24" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M146 47 l9 2 M174 47 l-9 2" stroke="#1F1A24" stroke-width="2.4" stroke-linecap="round"/>
+          <g class="blink">
+            <ellipse cx="151" cy="56" rx="2.6" ry="3.2" fill="#1F1A24"/>
+            <ellipse cx="169" cy="56" rx="2.6" ry="3.2" fill="#1F1A24"/>
+          </g>
+          <circle cx="151" cy="56" r="7" fill="none" stroke="#1F1A24" stroke-width="1.6"/>
+          <circle cx="169" cy="56" r="7" fill="none" stroke="#1F1A24" stroke-width="1.6"/>
+          <path d="M158 56 h4" stroke="#1F1A24" stroke-width="1.6"/>
+          <ellipse cx="142" cy="66" rx="4" ry="2.4" fill="#F29C9C" opacity=".6"/>
+          <ellipse cx="178" cy="66" rx="4" ry="2.4" fill="#F29C9C" opacity=".6"/>
+          <path d="M154 69 Q160 74 166 69" fill="none" stroke="#3A2A22" stroke-width="2" stroke-linecap="round"/>
+          <path class="sweat" d="M191 34 q4 6 0 9 q-4 -3 0 -9 z" fill="#7FC4F5"/>
+        </g>
+        <path d="M100 150 Q102 94 140 88 L180 88 Q218 94 220 150 Z" fill="#CFE4F7" stroke="#3A5A7A" stroke-width="2"/>
+        <path d="M150 88 L160 100 L170 88" fill="#FFFFFF" stroke="#3A5A7A" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M157 98 L163 98 L165 128 L160 134 L155 128 Z" fill="#06284F"/>
+        <path d="M146 89 L160 108 L174 89" fill="none" stroke="#C8102E" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="160" cy="110" r="7.5" fill="#E8A800" stroke="#A87800" stroke-width="1.6"/>
+        <path d="M160 105.5 l1.4 3 l3.2 .3 l-2.4 2.1 l.7 3.1 l-2.9 -1.7 l-2.9 1.7 l.7 -3.1 l-2.4 -2.1 l3.2 -.3 z" fill="#FFF3C4"/>
+        <g class="hand-l">
+          <path d="M108 112 Q100 142 118 166" fill="none" stroke="#3A5A7A" stroke-width="17" stroke-linecap="round"/>
+          <path d="M108 112 Q100 142 118 166" fill="none" stroke="#CFE4F7" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="120" cy="168" r="7" fill="#F6D2B8" stroke="#3A2A22" stroke-width="1.6"/>
+        </g>
+        <g class="hand-r">
+          <path d="M212 112 Q220 142 202 166" fill="none" stroke="#3A5A7A" stroke-width="17" stroke-linecap="round"/>
+          <path d="M212 112 Q220 142 202 166" fill="none" stroke="#CFE4F7" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="200" cy="168" r="7" fill="#F6D2B8" stroke="#3A2A22" stroke-width="1.6"/>
+        </g>
+
+        <!-- laptop (lid faces us) -->
+        <rect x="114" y="116" width="92" height="58" rx="6" fill="#E3EAF2" stroke="#8A9BB0" stroke-width="2"/>
+        <image href="assets/salesforce-logo.svg" x="135" y="128" width="50" height="35"/>
+        <rect x="102" y="172" width="116" height="7" rx="3.5" fill="#B8C4D2" stroke="#8A9BB0" stroke-width="1.5"/>
+
+        <!-- desk -->
+        <rect x="0" y="178" width="320" height="36" fill="#C99A6B"/>
+        <rect x="0" y="178" width="320" height="5" fill="#DDB287"/>
+
+        <!-- documents -->
+        <g transform="rotate(-6 50 160)">
+          <rect x="22" y="146" width="56" height="32" rx="2" fill="#FFFFFF" stroke="#8FB4D6" stroke-width="1.5"/>
+          <text x="28" y="160" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600" fill="#06284F">OFFER</text>
+          <text x="28" y="171" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#0B6BCB">SBR 500MT</text>
+        </g>
+        <rect x="26" y="168" width="58" height="10" rx="2" fill="#F3F8FD" stroke="#8FB4D6" stroke-width="1.5"/>
+
+        <!-- globe -->
+        <rect x="80" y="172" width="16" height="6" rx="2" fill="#6B7C8F"/>
+        <path d="M88 172 V164" stroke="#6B7C8F" stroke-width="2.5"/>
+        <circle cx="88" cy="152" r="13" fill="#4A97DD" stroke="#06284F" stroke-width="1.6"/>
+        <path d="M80 146 q5 -3 9 1 q3 4 -2 6 q-5 1 -7 -7 z M90 156 q5 -2 7 2 q-2 5 -6 3 z" fill="#7BC47F"/>
+        <ellipse class="globe-lines" cx="88" cy="152" rx="6" ry="13" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".7"/>
+
+        <!-- mug -->
+        <g class="steam" fill="none" stroke="#8FB4D6" stroke-width="2" stroke-linecap="round">
+          <path d="M252 138 q-4 -5 0 -10 q4 -5 0 -10"/>
+          <path d="M262 138 q-4 -5 0 -10 q4 -5 0 -10"/>
+        </g>
+        <path d="M268 152 h6 q6 0 6 8 q0 8 -6 8 h-6" fill="none" stroke="#3A5A7A" stroke-width="3"/>
+        <rect x="244" y="142" width="26" height="36" rx="4" fill="#FFFFFF" stroke="#3A5A7A" stroke-width="2"/>
+        <rect x="244" y="154" width="26" height="8" fill="#0B6BCB"/>
+      </svg>
+      <span class="tadak" aria-hidden="true">타닥</span>
+      <span class="tadak r" aria-hidden="true">타닥</span>
+      <div class="notif-layer" id="notifs" aria-hidden="true"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>오늘 기록한 활동</span><b id="acts">0<small>건</small></b></div>
+      <div class="stat"><span>Closed Won</span><b id="wins">0<small>건</small></b></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="수상 기록">
+    <div class="rec-head">
+      <span class="rec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#1A1200"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="#1A1200" stroke-width="1.6"/><path d="M10.5 13h3v4h3v3h-9v-3h3z" fill="#1A1200"/></svg></span>
+      <div class="rec-title"><span>Opportunity</span><b>SALES FORCE CHAMPION 2026</b></div>
+      <span class="pill">Closed Won</span>
+    </div>
+    <dl class="fields">
+      <div><dt>담당자 (Owner)</dt><dd>진상원 사원</dd></div>
+      <div><dt>소속 (Account)</dt><dd>금호석유화학 해외고무3팀</dd></div>
+      <div><dt>단계 (Stage)</dt><dd class="won">Closed Won</dd></div>
+      <div><dt>확률 (Probability)</dt><dd class="mono">100%</dd><div class="meter"><span></span></div></div>
+      <div><dt>금액 (Amount)</dt><dd>동료들의 박수 ∞</dd></div>
+      <div><dt>마감일 (Close Date)</dt><dd class="mono">2026.12</dd></div>
+      <div><dt>제품 (Product)</dt><dd>합성고무 SBR · BR</dd></div>
+      <div><dt>다음 단계 (Next Step)</dt><dd>회식 자리 수상 소감 발표</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" aria-label="동료들의 축하 메시지">
+    <div class="post-head">
+      <span class="avatar">3팀</span>
+      <div><b>해외고무3팀 동료 일동</b><span>방금 · 팀 전체 공개</span></div>
+    </div>
+    <p class="post-body"><span class="mention">@진상원</span> 님, SALES FORCE CHAMPION 수상 진심으로 축하해요! 바쁜 해외 영업 속에서도 고객 하나, 미팅 하나까지 꼼꼼하게 기록하고 챙겨 온 시간들이 이렇게 빛을 보네요. 앞으로도 파이프라인 가득 Closed Won만 쌓이길 응원합니다.</p>
+    <p class="post-sign">해외고무3팀 동료 일동 드림</p>
+    <div class="actions">
+      <button class="clap" type="button" id="clap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13.5 5.2 8.6a1.4 1.4 0 0 1 2.4-1.4l3.2 5.4M10.8 12.6 7.4 6.8a1.4 1.4 0 0 1 2.4-1.4l3.6 6.1M13.4 11.5l-2.6-4.4a1.4 1.4 0 0 1 2.4-1.4l3.4 5.8c1.9 3.2 1 6.6-1.8 8.2-2.6 1.5-5.4.9-7.4-1.6L4.4 13.4a1.4 1.4 0 0 1 2.2-1.6L8 13.5" fill="none" stroke="#1A1200" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.5l.6-1.6M19 5.2l1.4-1M20 8.4h1.6" stroke="#1A1200" stroke-width="1.6" stroke-linecap="round"/></svg>
+        축하해요 <span class="n" id="clapN">0</span>
+      </button>
+    </div>
+  </section>
+
+  <p class="legal">Salesforce 및 Salesforce 로고는 Salesforce, Inc.의 상표입니다. 이 카드는 사내 축하를 위해 동료들이 만든 것으로 Salesforce와 관련이 없습니다.</p>
+</main>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- confetti ---------- */
+  const cv = $('#confetti'), ctx = cv.getContext('2d');
+  const colors = ['#E8A800', '#FFE9A3', '#00A1E0', '#0B6BCB', '#2E844A', '#FFFFFF'];
+  const parts = [];
+  let W = 0, H = 0, running = false;
+  function resize() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function burst(x, y, n, aim = -Math.PI / 2, spread = Math.PI * 1.1) {
+    for (let i = 0; i < n; i++) {
+      const a = aim + (Math.random() - 0.5) * spread, sp = 5 + Math.random() * 10;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.3,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, c: colors[(Math.random() * colors.length) | 0], wob: Math.random() * 6.3 });
+    }
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy = Math.min(p.vy + 0.22, 3.4); p.vx *= 0.985; p.wob += 0.08;
+      p.x += p.vx + Math.sin(p.wob) * 0.7; p.y += p.vy; p.r += p.vr;
+      if (p.y > H + 20) { parts.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      const hh = p.h * Math.abs(Math.cos(p.wob * 1.6)) + 1;
+      ctx.fillRect(-p.w / 2, -hh / 2, p.w, hh);
+      ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(loop); else running = false;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ---------- toast ---------- */
+  const toast = $('#toast');
+  let toastTimer = 0;
+  setTimeout(() => toast.classList.add('show'), reduce ? 0 : 400);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 7000);
+  $('#toastClose').addEventListener('click', () => { clearTimeout(toastTimer); toast.classList.remove('show'); });
+
+  /* ---------- path ---------- */
+  const steps = Array.from(document.querySelectorAll('#path li'));
+  function finishPath() {
+    steps.forEach((s, i) => { s.classList.remove('cur'); s.classList.add(i === steps.length - 1 ? 'won' : 'done'); });
+  }
+  if (reduce) {
+    finishPath();
+  } else {
+    steps.forEach((s, i) => {
+      setTimeout(() => {
+        if (i > 0) { steps[i - 1].classList.remove('cur'); steps[i - 1].classList.add('done'); }
+        if (i === steps.length - 1) {
+          s.classList.add('won');
+          const r = s.getBoundingClientRect();
+          burst(r.left + r.width / 2, r.top, 90);
+          burst(0, H, 60, -Math.PI / 3, 0.8);
+          burst(W, H, 60, -Math.PI * 2 / 3, 0.8);
+        } else {
+          s.classList.add('cur');
+        }
+      }, 900 + i * 520);
+    });
+  }
+
+  /* ---------- desk notifications + stats ---------- */
+  const layer = $('#notifs'), actsEl = $('#acts'), winsEl = $('#wins');
+  const msgs = ['Activity 기록 완료', '견적서 발송 완료', 'SBR 500MT 오퍼 등록', 'BR 선적 일정 업데이트', '고객 미팅 Log 저장', 'Follow-up 메일 발송', 'Opportunity 단계 변경', 'Closed Won!'];
+  let acts = 0, wins = 0, mi = 0;
+  const setStat = (el, v) => { el.firstChild.nodeValue = v; };
+  function notify() {
+    const text = msgs[mi++ % msgs.length];
+    const won = text === 'Closed Won!';
+    acts++; setStat(actsEl, acts);
+    if (won) { wins++; setStat(winsEl, wins); }
+    if (reduce) return;
+    const el = document.createElement('span');
+    el.className = won ? 'notif won' : 'notif';
+    el.innerHTML = '<i>✓</i>';
+    el.appendChild(document.createTextNode(text));
+    el.style.setProperty('--tx', ((Math.random() - 0.5) * 160).toFixed(0) + 'px');
+    el.addEventListener('animationend', () => el.remove());
+    layer.appendChild(el);
+  }
+  // warm-up count so the card opens on a busy day
+  let warm = 0;
+  const warmTimer = setInterval(() => {
+    warm += 4; setStat(actsEl, Math.min(warm, 96));
+    if (warm >= 96) { clearInterval(warmTimer); acts = 96; wins = 11; setStat(winsEl, wins); setStat(actsEl, acts); }
+  }, reduce ? 1 : 30);
+  setInterval(notify, reduce ? 4000 : 1100);
+
+  /* ---------- clap ---------- */
+  const clap = $('#clap'), clapN = $('#clapN');
+  let claps = 0;
+  clap.addEventListener('click', () => {
+    claps++; clapN.textContent = claps;
+    clap.classList.remove('bump'); void clap.offsetWidth; clap.classList.add('bump');
+    const r = clap.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, reduce ? 20 : 50);
+  });
+})();
+</script>
+</body>
+</html>

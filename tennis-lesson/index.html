@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="찬영 선수, 첫 레슨 정말 멋지게 해냈어!">
+<meta property="og:description" content="코트에서 땀 흘리고 돌아온 찬영에게, 주신이 보내는 테니스 축하 카드">
+<meta name="theme-color" content="#3B74C4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D6EB3A'/%3E%3Cpath d='M5 8q8 8 0 16M27 8q-8 8 0 16' stroke='%23fff' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>찬영 선수 첫 레슨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+/* Layout: one narrow column — interactive court up top, then LOVE scoreboard, a letter drawn as a mini court, and prize tickets */
+:root{
+  --bg:#EAF1FA; --surface:#FFFFFF; --ink:#1E2944; --muted:#56627E; --rule:#D2DCEB;
+  --court:#3B74C4; --court-deep:#25569A; --line:#FFFFFF;
+  --ball:#D6EB3A; --ball-ink:#2F3810;
+  --love:#E2507A; --love-soft:#FCE2EA;
+  --board:#16391F; --board-ink:#F4F0C6;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-hand:"Gaegu","Gowun Dodum",system-ui,sans-serif;
+  --f-score:"Bungee","Jua",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10172A; --surface:#1A2338; --ink:#ECF1FA; --muted:#A3AEC7; --rule:#2B3753;
+  --court:#2F64B0; --court-deep:#21497F; --love:#FF7EA2; --love-soft:#3A2234;
+  --board:#0D2615; --board-ink:#F4F0C6; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#10172A; --surface:#1A2338; --ink:#ECF1FA; --muted:#A3AEC7; --rule:#2B3753;
+  --court:#2F64B0; --court-deep:#21497F; --love:#FF7EA2; --love-soft:#3A2234;
+  --board:#0D2615; --board-ink:#F4F0C6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.7;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:28px 56px;
+}
+.wrap{max-width:660px; margin:0 auto; display:flex; flex-direction:column; gap:56px}
+h1,h2,h3{font-family:var(--f-display); font-weight:400; text-wrap:balance; margin:0; line-height:1.25}
+p{margin:0}
+
+/* hero */
+.hero{display:flex; flex-direction:column; gap:16px}
+.eyebrow{font-family:var(--f-display); color:var(--court); letter-spacing:.06em; font-size:.95rem; display:flex; gap:8px; align-items:center}
+.eyebrow::before{content:""; width:14px; height:14px; border-radius:50%; background:var(--ball); box-shadow:inset -3px -2px 0 rgba(0,0,0,.12)}
+h1{font-size:clamp(2rem, 7.4vw, 3.1rem); animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+h1 em{font-style:normal; color:var(--love)}
+.lede{color:var(--muted); font-size:1.05rem}
+
+.board{background:var(--board); color:var(--board-ink); border-radius:14px; padding:12px 16px; display:grid; gap:4px; font-variant-numeric:tabular-nums}
+.board-head{display:flex; justify-content:space-between; font-family:var(--f-score); font-size:.7rem; letter-spacing:.14em; opacity:.75}
+.board-row{display:flex; justify-content:space-between; align-items:center; font-family:var(--f-display); font-size:1.1rem}
+.board-row .pt{font-family:var(--f-score); font-size:1.35rem; color:var(--ball); min-width:5ch; text-align:right}
+.board-row .pt.flip{animation:flip .45s ease}
+.serve-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--ball); margin-left:8px; vertical-align:middle}
+
+.stage{border-radius:20px; overflow:hidden; border:1px solid var(--rule); background:var(--court); cursor:pointer; max-width:100%}
+.stage svg{display:block; width:100%; height:auto}
+#hamBob{animation:bob 1.6s ease-in-out infinite}
+#hamJump.jump{animation:hop .5s ease-in-out 5}
+#eyes{transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite}
+#gameTxt{transform-box:fill-box; transform-origin:center; opacity:0; transform:scale(.4); transition:opacity .25s, transform .45s cubic-bezier(.3,1.6,.5,1)}
+#gameTxt.show{opacity:1; transform:scale(1)}
+#ball,#ballShadow{opacity:0}
+
+.say{background:var(--surface); border:1px solid var(--rule); border-radius:16px; padding:14px 18px; font-family:var(--f-hand); font-size:1.3rem; line-height:1.45; position:relative; min-height:3.2em}
+.say::before{content:""; position:absolute; top:-8px; left:84px; width:14px; height:14px; background:var(--surface); border-left:1px solid var(--rule); border-top:1px solid var(--rule); transform:rotate(45deg)}
+.say.pop{animation:pop .35s ease}
+
+.controls{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn{font-family:var(--f-display); font-size:1.15rem; border:0; border-radius:999px; padding:14px 26px; background:var(--ball); color:var(--ball-ink); cursor:pointer; box-shadow:0 4px 0 #A9BB22; transition:transform .1s, box-shadow .1s}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 #A9BB22}
+.btn:disabled{opacity:.6; cursor:default}
+.btn:focus-visible,.use:focus-visible{outline:3px solid var(--love); outline-offset:3px}
+.hint{color:var(--muted); font-size:.92rem; flex:1 1 200px; min-width:0}
+
+/* love */
+.love{display:grid; gap:18px}
+.love-board{background:var(--board); border-radius:18px; padding:22px 16px; text-align:center; display:grid; gap:6px}
+.love-board .big{font-family:var(--f-score); color:var(--ball); font-size:clamp(2.2rem, 11vw, 3.6rem); letter-spacing:.04em; line-height:1}
+.love-board .small{font-family:var(--f-score); color:var(--board-ink); font-size:.72rem; letter-spacing:.2em; opacity:.8}
+.love h2{font-size:1.6rem}
+.love h2 b{font-weight:400; color:var(--love)}
+.love p{color:var(--muted); max-width:58ch}
+
+/* letter: drawn as a mini court */
+.letter{background:var(--court); color:#fff; border-radius:6px; padding:12px; box-shadow:0 10px 30px -14px rgba(20,40,80,.5)}
+.letter-court{border:3px solid var(--line); position:relative; padding:28px 30px 26px}
+.letter-court::before,.letter-court::after{content:""; position:absolute; top:-3px; bottom:-3px; width:0; border-left:2px solid rgba(255,255,255,.75)}
+.letter-court::before{left:12px} .letter-court::after{right:12px}
+.letter h2{font-size:1.45rem; margin-bottom:14px}
+.letter .body{font-family:var(--f-hand); font-size:1.32rem; line-height:1.6; display:grid; gap:14px}
+.letter .sign{font-family:var(--f-hand); font-weight:700; font-size:1.35rem; text-align:right; margin-top:18px}
+
+/* prizes */
+.prizes-head{display:grid; gap:6px; margin-bottom:16px}
+.prizes-head h2{font-size:1.6rem}
+.prizes-head p{color:var(--muted)}
+.prizes{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.ticket{display:grid; grid-template-columns:64px 1fr; background:var(--surface); border:1px solid var(--rule); border-radius:14px; overflow:hidden; position:relative}
+.stub{background:var(--ball); color:var(--ball-ink); display:grid; place-items:center; border-right:2px dashed rgba(0,0,0,.25)}
+.stub span{writing-mode:vertical-rl; font-family:var(--f-score); font-size:.78rem; letter-spacing:.2em}
+.tk-body{padding:16px 18px; display:grid; gap:6px; min-width:0}
+.tk-body h3{font-size:1.25rem}
+.tk-body p{color:var(--muted); font-size:.95rem}
+.use{justify-self:start; margin-top:6px; font-family:var(--f-display); font-size:.98rem; border:2px solid var(--love); color:var(--love); background:transparent; border-radius:999px; padding:6px 16px; cursor:pointer}
+.ticket.used .use{background:var(--love); color:#fff}
+.stamp{position:absolute; right:18px; top:16px; font-family:var(--f-display); color:var(--love); border:3px solid var(--love); border-radius:10px; padding:2px 10px; font-size:1.05rem; transform:rotate(-12deg) scale(1.6); opacity:0; transition:opacity .2s, transform .3s cubic-bezier(.3,1.6,.5,1); pointer-events:none; background:var(--love-soft)}
+.ticket.used .stamp{opacity:1; transform:rotate(-12deg) scale(1)}
+
+footer{text-align:center; color:var(--muted); font-family:var(--f-hand); font-size:1.25rem}
+footer b{font-family:var(--f-score); font-weight:400; color:var(--court); font-size:.9rem; letter-spacing:.1em; display:block}
+
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+
+@keyframes rise{from{opacity:.2; transform:translateY(14px)}to{opacity:1; transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-34px)}}
+@keyframes blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){
+  h1,#hamBob,#eyes,#hamJump.jump,.say.pop,.board-row .pt.flip{animation:none}
+  #gameTxt,.stamp{transition:none}
+}
+@media (max-width:420px){ .letter-court{padding:24px 22px 22px} .ticket{grid-template-columns:48px 1fr} }
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">2026. 12. 01 · 다시 시작한 첫 레슨</div>
+    <h1>찬영아, 오랜만의 첫 레슨<br><em>정말 멋지게</em> 해냈어!</h1>
+    <p class="lede">코트에서 땀 흘리고 돌아온 찬영 선수에게, 주신이가 보내는 카드야.</p>
+
+    <div class="board" id="board" aria-live="polite">
+      <div class="board-head"><span>LESSON MATCH</span><span id="call">LOVE-ALL</span></div>
+      <div class="board-row"><span>찬영 선수<span class="serve-dot" aria-label="서브권"></span></span><span class="pt" id="ptMe">LOVE</span></div>
+      <div class="board-row"><span>쉬었던 시간</span><span class="pt">LOVE</span></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 400 250" role="img" aria-label="테니스 코트에서 라켓을 든 안경 쓴 햄스터 선수">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD2FF"/><stop offset="1" stop-color="#E6F4FF"/></linearGradient>
+          <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#FFFFFF" stroke-opacity=".16" stroke-width=".8"/></pattern>
+          <pattern id="netmesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".6"/></pattern>
+          <pattern id="strings" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7M0 0V7" stroke="#FFFFFF" stroke-width="1.3"/></pattern>
+        </defs>
+
+        <rect width="400" height="150" fill="url(#sky)"/>
+        <circle cx="345" cy="34" r="17" fill="#FFE27A"/>
+        <g fill="#FFFFFF" opacity=".9"><ellipse cx="80" cy="36" rx="26" ry="8"/><ellipse cx="95" cy="30" rx="15" ry="9"/><ellipse cx="240" cy="24" rx="22" ry="6"/><ellipse cx="252" cy="20" rx="11" ry="6"/></g>
+
+        <rect y="92" width="400" height="58" fill="#2F6A4E"/>
+        <rect y="92" width="400" height="58" fill="url(#mesh)"/>
+        <rect y="89" width="400" height="4" fill="#1F4A36"/>
+        <g fill="#1F4A36"><rect x="60" y="84" width="3" height="66"/><rect x="200" y="84" width="3" height="66"/><rect x="340" y="84" width="3" height="66"/></g>
+        <g transform="translate(238 103)"><rect width="92" height="21" rx="4" fill="#F7F3E3"/><text x="46" y="15" text-anchor="middle" font-size="11" fill="#2F6A4E" font-family="Jua, sans-serif">다시 시작, 화이팅!</text></g>
+        <g transform="translate(78 106)"><rect width="66" height="18" rx="4" fill="#E2507A"/><text x="33" y="13" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="Bungee, sans-serif">COURT 1</text></g>
+
+        <rect y="150" width="400" height="100" fill="#5BA36C"/>
+        <polygon points="38,160 362,160 392,240 8,240" fill="#3B74C4"/>
+        <g stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linejoin="round">
+          <polygon points="38,160 362,160 392,240 8,240"/>
+          <line x1="35" y1="168" x2="365" y2="168"/>
+          <line x1="12" y1="230" x2="388" y2="230"/>
+          <line x1="122" y1="168" x2="106" y2="230"/>
+          <line x1="278" y1="168" x2="294" y2="230"/>
+          <line x1="114" y1="199" x2="286" y2="199"/>
+        </g>
+
+        <polygon points="196,160 196,140 206,198 206,240" fill="#1B2233" opacity=".45"/>
+        <polygon points="196,160 196,140 206,198 206,240" fill="url(#netmesh)"/>
+        <line x1="196" y1="140" x2="206" y2="198" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <line x1="196" y1="161" x2="196" y2="137" stroke="#2A2F3C" stroke-width="3"/>
+        <line x1="206" y1="241" x2="206" y2="194" stroke="#2A2F3C" stroke-width="4"/>
+
+        <!-- lesson ball cart -->
+        <g transform="translate(318 186)">
+          <g stroke="#3A3F4A" stroke-width="2"><line x1="4" y1="34" x2="0" y2="48"/><line x1="40" y1="34" x2="44" y2="48"/></g>
+          <rect x="0" y="8" width="44" height="28" rx="3" fill="#C9CED8" opacity=".55" stroke="#3A3F4A" stroke-width="2"/>
+          <path d="M0 18H44M0 27H44M11 8V36M22 8V36M33 8V36" stroke="#3A3F4A" stroke-width="1" opacity=".6"/>
+          <g fill="#D6EB3A" stroke="#A9BB22" stroke-width=".8"><circle cx="7" cy="6" r="5"/><circle cx="17" cy="4" r="5"/><circle cx="27" cy="6" r="5"/><circle cx="37" cy="5" r="5"/><circle cx="12" cy="-2" r="5"/><circle cx="23" cy="-3" r="5"/><circle cx="32" cy="-1" r="5"/></g>
+        </g>
+
+        <!-- hamster player (original character) -->
+        <ellipse cx="100" cy="227" rx="40" ry="6" fill="#000000" opacity=".2"/>
+        <g transform="translate(40 92) scale(.5)">
+          <g id="hamJump"><g id="hamBob">
+            <g id="racket" transform="rotate(0 188 176)">
+              <line x1="188" y1="182" x2="203" y2="140" stroke="#2D2F3A" stroke-width="10" stroke-linecap="round"/>
+              <ellipse cx="214" cy="101" rx="23" ry="31" transform="rotate(19 214 101)" fill="#FFFFFF" fill-opacity=".18"/>
+              <ellipse cx="214" cy="101" rx="23" ry="31" transform="rotate(19 214 101)" fill="url(#strings)" stroke="#E2507A" stroke-width="7"/>
+            </g>
+            <ellipse cx="92" cy="266" rx="22" ry="10" fill="#F6B8C4"/>
+            <ellipse cx="148" cy="266" rx="22" ry="10" fill="#F6B8C4"/>
+            <circle cx="62" cy="62" r="26" fill="#9DA3AE"/><circle cx="62" cy="64" r="15" fill="#F7A9BC"/>
+            <circle cx="178" cy="62" r="26" fill="#9DA3AE"/><circle cx="178" cy="64" r="15" fill="#F7A9BC"/>
+            <path d="M120 44 C178 44 206 92 206 146 C206 214 178 262 120 262 C62 262 34 214 34 146 C34 92 62 44 120 44Z" fill="#9DA3AE"/>
+            <path d="M111 47 Q116 30 124 45 Q130 34 134 48Z" fill="#9DA3AE"/>
+            <path d="M48 160 C48 118 78 104 120 122 C162 104 192 118 192 160 C192 222 164 258 120 258 C76 258 48 222 48 160Z" fill="#FFF3D9"/>
+            <path d="M50 98 Q120 50 190 98 L186 113 Q120 66 54 113Z" fill="#FF7FA6"/>
+            <path d="M53 105 Q120 59 187 105" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+            <path d="M64 222 L176 222 L190 252 L50 252Z" fill="#FFFFFF" stroke="#DDE2EC" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M88 222 L82 252 M108 222 L105 252 M132 222 L135 252 M152 222 L158 252" stroke="#DDE2EC" stroke-width="2"/>
+            <path d="M53 246 L187 246" stroke="#FF7FA6" stroke-width="4"/>
+            <circle cx="94" cy="138" r="21" fill="#FFFFFF" fill-opacity=".45"/>
+            <circle cx="146" cy="138" r="21" fill="#FFFFFF" fill-opacity=".45"/>
+            <g id="eyes">
+              <circle cx="96" cy="140" r="11" fill="#1F1F28"/><circle cx="148" cy="140" r="11" fill="#1F1F28"/>
+              <circle cx="100" cy="135" r="4" fill="#FFFFFF"/><circle cx="152" cy="135" r="4" fill="#FFFFFF"/>
+              <circle cx="92" cy="145" r="2" fill="#FFFFFF"/><circle cx="144" cy="145" r="2" fill="#FFFFFF"/>
+            </g>
+            <g fill="none" stroke="#D98E4A" stroke-width="5"><circle cx="94" cy="138" r="21"/><circle cx="146" cy="138" r="21"/><path d="M115 135 Q120 130 125 135"/></g>
+            <ellipse cx="72" cy="168" rx="11" ry="7" fill="#FF8FAE" opacity=".6"/>
+            <ellipse cx="168" cy="168" rx="11" ry="7" fill="#FF8FAE" opacity=".6"/>
+            <ellipse cx="120" cy="161" rx="4.5" ry="3.2" fill="#E7798F"/>
+            <path d="M110 167 Q115 174 120 167 Q125 174 130 167" stroke="#5A3D3D" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <g stroke="#8A8F9A" stroke-width="1.8" stroke-linecap="round"><line x1="60" y1="158" x2="38" y2="152"/><line x1="60" y1="164" x2="36" y2="166"/><line x1="180" y1="158" x2="202" y2="152"/><line x1="180" y1="164" x2="204" y2="166"/></g>
+            <path d="M120 198 C108 186 94 184 94 198 C94 212 108 210 120 198Z" fill="#E0363C"/>
+            <path d="M120 198 C132 186 146 184 146 198 C146 212 132 210 120 198Z" fill="#E0363C"/>
+            <circle cx="120" cy="198" r="6.5" fill="#B5272D"/>
+            <ellipse cx="46" cy="190" rx="13" ry="19" transform="rotate(22 46 190)" fill="#9DA3AE"/>
+            <circle cx="40" cy="205" r="7" fill="#F6B8C4"/>
+            <ellipse cx="194" cy="186" rx="13" ry="18" transform="rotate(-25 194 186)" fill="#9DA3AE"/>
+            <circle cx="188" cy="177" r="9" fill="#F6B8C4"/>
+          </g></g>
+        </g>
+
+        <ellipse id="ballShadow" cx="0" cy="0" rx="6" ry="2" fill="#000000" opacity=".25"/>
+        <g id="ball"><g id="ballSpin"><circle r="6" fill="#D6EB3A" stroke="#A9BB22" stroke-width=".8"/><path d="M-4 -4.5 Q0 0 -4 4.5 M4 -4.5 Q0 0 4 4.5" stroke="#FFFFFF" stroke-width="1.2" fill="none"/></g></g>
+        <text id="plus" x="168" y="130" text-anchor="middle" font-family="Bungee, sans-serif" font-size="15" fill="#FFFFFF" stroke="#25569A" stroke-width="3" paint-order="stroke" opacity="0">15!</text>
+        <text id="gameTxt" x="200" y="74" text-anchor="middle" font-family="Bungee, sans-serif" font-size="40" fill="#D6EB3A" stroke="#16391F" stroke-width="6" paint-order="stroke">GAME!</text>
+      </svg>
+    </div>
+
+    <p class="say" id="say">찬영 선수, 코치님 공 던질 준비 끝! 아래 버튼을 눌러서 받아쳐 봐.</p>
+    <div class="controls">
+      <button class="btn" id="rally" type="button">공 받아치기</button>
+      <span class="hint">코트를 눌러도 돼. 네 번 받아치면 게임!</span>
+    </div>
+  </header>
+
+  <section class="love" aria-labelledby="love-h">
+    <div class="love-board" aria-hidden="true">
+      <span class="small">SCORE CALL · 0 POINTS</span>
+      <span class="big">LOVE – ALL</span>
+    </div>
+    <h2 id="love-h">테니스에선 0점을 <b>LOVE</b>라고 부른대</h2>
+    <p>점수가 하나도 없을 때도 사랑이라고 부르는 운동이라니, 너랑 참 잘 어울린다. 오늘 헛스윙을 몇 번 했든, 공이 몇 번 네트에 걸렸든 상관없어. 내 점수판은 처음부터 끝까지 LOVE야.</p>
+  </section>
+
+  <section class="letter" aria-labelledby="letter-h">
+    <div class="letter-court">
+      <h2 id="letter-h">오늘 코트에 다시 선 찬영에게</h2>
+      <div class="body">
+        <p>나가기 전에 조금 떨렸지? 한동안 쉬었다가 다시 시작하는 건 처음 시작할 때보다 용기가 더 필요하대. 그런데 너는 그걸 해냈어.</p>
+        <p>공이 몇 번 넘어갔는지는 하나도 안 중요해. 오랜만에 라켓을 다시 잡고 코트에 나간 것, 그게 오늘의 진짜 위닝샷이야.</p>
+        <p>땀 흘리고 돌아온 너 정말 멋져. 오늘은 맛있는 거 먹고 푹 쉬자. 다음 레슨에도, 그다음 레슨에도 코트 밖 제일 큰 응원단은 나야.</p>
+      </div>
+      <p class="sign">너의 전담 볼보이, 주신</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="prize-h">
+    <div class="prizes-head">
+      <h2 id="prize-h">오늘의 우승 상품</h2>
+      <p>필요할 때 눌러서 바로 쓰면 돼. 유효기간은 없어.</p>
+    </div>
+    <ul class="prizes">
+      <li class="ticket" data-id="care">
+        <div class="stub"><span>PASS 01</span></div>
+        <div class="tk-body">
+          <h3>근육통 케어권</h3>
+          <p>내일 뻐근할 팔이랑 종아리, 내가 꼼꼼히 주물러 줄게.</p>
+          <button class="use" id="use-care" type="button">지금 쓸래</button>
+        </div>
+        <span class="stamp" aria-hidden="true">접수 완료</span>
+      </li>
+      <li class="ticket" data-id="dinner">
+        <div class="stub"><span>PASS 02</span></div>
+        <div class="tk-body">
+          <h3>저녁 메뉴 결정권</h3>
+          <p>오늘 저녁은 무조건 네가 먹고 싶은 걸로. 반대 의견 없음.</p>
+          <button class="use" id="use-dinner" type="button">지금 쓸래</button>
+        </div>
+        <span class="stamp" aria-hidden="true">접수 완료</span>
+      </li>
+      <li class="ticket" data-id="pickup">
+        <div class="stub"><span>PASS 03</span></div>
+        <div class="tk-body">
+          <h3>레슨 픽업권</h3>
+          <p>다음 레슨 끝나는 시간에 맞춰서 코트 앞으로 데리러 갈게.</p>
+          <button class="use" id="use-pickup" type="button">지금 쓸래</button>
+        </div>
+        <span class="stamp" aria-hidden="true">접수 완료</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <b>NEXT LESSON · 15-LOVE</b>
+    다음 레슨도 화이팅. 언제나 응원할게.
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ball = $('#ball'), spin = $('#ballSpin'), shadow = $('#ballShadow'), racket = $('#racket');
+  const jump = $('#hamJump'), plus = $('#plus'), gameTxt = $('#gameTxt');
+  const btn = $('#rally'), say = $('#say'), ptMe = $('#ptMe'), call = $('#call');
+
+  const PTS = ['LOVE', '15', '30', '40', 'GAME'];
+  const CALLS = ['LOVE-ALL', '15-LOVE', '30-LOVE', '40-LOVE', 'GAME'];
+  const MSGS = [
+    '찬영 선수, 코치님 공 던질 준비 끝! 아래 버튼을 눌러서 받아쳐 봐.',
+    '15! 오랜만에 다시 코트에 나간 용기, 그것만으로 첫 점수야.',
+    '30! 숨차도 끝까지 공 쫓아간 거 다 알아. 진짜 멋있었어.',
+    '40! 코치님도 "오, 감 살아 있네요" 하셨을 걸?',
+    'GAME! 쉬었던 시간한테 LOVE로 완승. 오늘의 승자는 너야!'
+  ];
+  const HIT = [168, 158], FEED = [338, 186], OUT = [412, 104];
+  let score = 0, busy = false, ac = null;
+
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  function tween(dur, fn, ease = easeOut) {
+    return new Promise(res => {
+      if (reduce || dur <= 0) { fn(1); res(); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        fn(ease(t));
+        if (t < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const setRacket = a => racket.setAttribute('transform', `rotate(${a} 188 176)`);
+
+  function flight(a, b, arc, dur) {
+    return tween(dur, t => {
+      const x = a[0] + (b[0] - a[0]) * t;
+      const y = a[1] + (b[1] - a[1]) * t - arc * 4 * t * (1 - t);
+      ball.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      spin.setAttribute('transform', `rotate(${(t * 540).toFixed(0)})`);
+      const s = Math.max(.35, 1 - (228 - y) / 170);
+      shadow.setAttribute('transform', `translate(${x.toFixed(1)} 228) scale(${s.toFixed(2)})`);
+    }, t => t);
+  }
+
+  function audio() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { ac = null; }
+    return ac;
+  }
+  function tone(freq, start, len, type, vol, endFreq) {
+    const a = ac; if (!a) return;
+    const t = a.currentTime + start, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + len * .7);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .006);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + len + .02);
+  }
+  const pock = () => tone(950, 0, .12, 'triangle', .45, 240);
+  const cheer = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .35, 'sine', .22));
+
+  function show() {
+    ptMe.textContent = PTS[score];
+    ptMe.classList.remove('flip'); void ptMe.offsetWidth; ptMe.classList.add('flip');
+    call.textContent = CALLS[score];
+    say.textContent = MSGS[score];
+    say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
+  }
+  function floatPlus() {
+    plus.textContent = PTS[score] + '!';
+    tween(900, t => {
+      plus.setAttribute('y', (130 - 28 * t).toFixed(1));
+      plus.setAttribute('opacity', t < .6 ? 1 : (1 - (t - .6) / .4).toFixed(2));
+    }, t => t).then(() => plus.setAttribute('opacity', 0));
+  }
+
+  async function rally() {
+    if (busy) return;
+    if (score >= 4) reset();
+    busy = true; btn.disabled = true; audio();
+    ball.style.opacity = 1; shadow.style.opacity = 1;
+    const incoming = flight(FEED, HIT, 115, 900);
+    if (!reduce) setTimeout(() => tween(260, e => setRacket(-60 * e)), 470);
+    await incoming;
+    pock();
+    if (!reduce) tween(150, e => setRacket(-60 + 135 * e)).then(() => tween(420, e => setRacket(75 - 75 * e)));
+    score++;
+    show(); floatPlus();
+    await flight(HIT, OUT, 100, 720);
+    ball.style.opacity = 0; shadow.style.opacity = 0;
+    if (score === 4) celebrate();
+    btn.textContent = score === 4 ? '한 게임 더!' : '다음 공 받아치기';
+    busy = false; btn.disabled = false;
+  }
+  function celebrate() {
+    gameTxt.classList.add('show');
+    setRacket(10);
+    jump.classList.remove('jump'); void jump.getBoundingClientRect(); jump.classList.add('jump');
+    cheer(); confetti();
+    setTimeout(() => jump.classList.remove('jump'), 2600);
+  }
+  function reset() {
+    score = 0; gameTxt.classList.remove('show'); setRacket(0); show();
+  }
+
+  btn.addEventListener('click', rally);
+  $('#stage').addEventListener('click', rally);
+
+  /* confetti: tennis balls and hearts */
+  const cv = $('#fx'), cx = cv.getContext('2d');
+  let parts = [], raf = 0, until = 0;
+  function confetti() {
+    if (reduce) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < 90; i++) {
+      parts.push({
+        x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .4,
+        vx: (Math.random() - .5) * 2.2, vy: 1.5 + Math.random() * 2.8,
+        r: 6 + Math.random() * 7, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .15,
+        heart: Math.random() < .45
+      });
+    }
+    until = performance.now() + 4500;
+    if (!raf) raf = requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.y < innerHeight + 30 && now < until + 1500);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += .03; p.rot += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+      if (p.heart) {
+        const s = p.r / 10;
+        cx.scale(s, s); cx.fillStyle = '#F26B92';
+        cx.beginPath(); cx.moveTo(0, 4);
+        cx.bezierCurveTo(-10, -4, -6, -12, 0, -6);
+        cx.bezierCurveTo(6, -12, 10, -4, 0, 4); cx.fill();
+      } else {
+        cx.fillStyle = '#D6EB3A'; cx.beginPath(); cx.arc(0, 0, p.r, 0, 6.283); cx.fill();
+        cx.strokeStyle = '#FFFFFF'; cx.lineWidth = 1.4;
+        cx.beginPath(); cx.arc(-p.r * 1.3, 0, p.r * .9, -.8, .8); cx.stroke();
+        cx.beginPath(); cx.arc(p.r * 1.3, 0, p.r * .9, Math.PI - .8, Math.PI + .8); cx.stroke();
+      }
+      cx.restore();
+    }
+    if (parts.length) raf = requestAnimationFrame(draw);
+    else { raf = 0; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* prize tickets: remembered in this browser only */
+  const KEY = 'hamzzi-lesson-prizes';
+  let used = {};
+  try { used = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { used = {}; }
+  document.querySelectorAll('.ticket').forEach(li => {
+    const id = li.dataset.id, b = li.querySelector('.use');
+    const paint = () => {
+      li.classList.toggle('used', !!used[id]);
+      b.textContent = used[id] ? '접수됨 · 취소하기' : '지금 쓸래';
+    };
+    paint();
+    b.addEventListener('click', () => {
+      used[id] = !used[id];
+      if (used[id]) { audio(); tone(660, 0, .15, 'square', .08); tone(990, .08, .2, 'square', .08); }
+      try { localStorage.setItem(KEY, JSON.stringify(used)); } catch (e) {}
+      paint();
+    });
+  });
+})();
+</script>
+</body>
+</html>

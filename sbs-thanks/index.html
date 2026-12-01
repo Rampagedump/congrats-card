@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="김우순 대리님, 올 한 해 정말 고생 많으셨습니다">
+<meta property="og:description" content="고마운 것도 많고 미안한 것도 많았던 2026년 · 대양주 SBS를 위해 우리 모두 고생했습니다">
+<meta name="theme-color" content="#17181B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317181B'/%3E%3Crect x='4' y='14' width='9' height='4' fill='%23F2C230'/%3E%3Crect x='19' y='14' width='9' height='4' fill='%23F2C230'/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>대양주 SBS 로드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;600&family=Overpass:wght@700;800&display=swap">
+<style>
+/* Layout: one column on fresh asphalt — paving scene up top, a delivery-note letter, an elastic-recovery test, and a test certificate.
+   Deliberately single-theme: the whole card is a night road, so colors are set explicitly for both host themes. */
+:root{
+  --asphalt:#17181B; --asphalt-2:#212328; --rule:#34373E;
+  --ink:#EEE9DF; --muted:#A9ABB1;
+  --paint:#F2C230; --safety:#FF7A1A; --outback:#C4552D; --sign:#0E6B3F;
+  --paper:#F7F4EC; --paper-ink:#24252A; --paper-muted:#6A6B70; --stamp:#D8362B;
+  --f-display:"Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-letter:"Gowun Batang","IBM Plex Sans KR",serif;
+  --f-road:"Overpass","IBM Plex Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--asphalt);
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.6px), radial-gradient(rgba(0,0,0,.35) 1px, transparent 1.6px);
+  background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px;
+  color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.7;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:24px 64px;
+}
+.wrap{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:64px}
+h1,h2,h3{font-family:var(--f-display); font-weight:400; margin:0; line-height:1.2; text-wrap:balance}
+p{margin:0}
+
+/* top bar */
+.topbar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px}
+.logo-plate{background:var(--paper); border-radius:8px; padding:9px 14px; display:flex; align-items:center}
+.logo-plate img{height:30px; width:auto; display:block}
+.chip{font-family:var(--f-road); font-weight:800; font-size:.75rem; letter-spacing:.14em; color:var(--asphalt); background:var(--paint); padding:6px 12px; border-radius:4px}
+
+/* hero */
+.hero{display:flex; flex-direction:column; gap:18px}
+.eyebrow{font-family:var(--f-road); font-weight:800; letter-spacing:.12em; font-size:.82rem; color:var(--paint)}
+h1{font-size:clamp(2.1rem, 7.6vw, 3.6rem); letter-spacing:-.01em}
+h1 .mark{color:var(--paint); background:linear-gradient(90deg, var(--paint) 0 60%, transparent 60% 100%) left bottom/34px 6px repeat-x; padding-bottom:10px}
+.lede{font-size:clamp(1.08rem, 3.2vw, 1.3rem); color:var(--ink); max-width:36ch}
+.lede b{color:var(--paint); font-weight:600}
+
+.scene{border-radius:14px; overflow:hidden; border:1px solid var(--rule); background:#2B1E4A; max-width:100%}
+.scene svg{display:block; width:100%; height:auto}
+.board-in{transform-box:fill-box; transform-origin:50% 100%; transform:scale(0); transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.sign.up .board-in{transform:scale(1)}
+.moving .vib{animation:vib .09s linear infinite}
+.steam path{animation:steam 1.6s ease-out infinite; opacity:0}
+.steam path:nth-child(2){animation-delay:.5s} .steam path:nth-child(3){animation-delay:1s}
+.beacon{animation:beacon 1s steps(2) infinite}
+.puff{animation:puff 1.4s ease-out infinite; opacity:0}
+.puff:nth-of-type(2){animation-delay:.7s}
+
+.dash{background:var(--asphalt-2); border:1px solid var(--rule); border-radius:14px; padding:16px 18px; display:grid; gap:12px}
+.dash-head{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.km{font-family:var(--f-road); font-weight:800; letter-spacing:.12em; font-size:.8rem; color:var(--paint)}
+.meter{display:flex; gap:6px}
+.meter i{width:26px; height:6px; border-radius:2px; background:var(--rule)}
+.meter i.on{background:var(--paint)}
+.say{font-size:1.12rem; min-height:3.4em}
+.say.pop{animation:pop .35s ease}
+.btn{justify-self:start; font-family:var(--f-display); font-size:1.15rem; color:var(--asphalt); background:var(--paint); border:0; border-radius:8px; padding:13px 24px; cursor:pointer; box-shadow:0 4px 0 #A9861A; transition:transform .1s, box-shadow .1s}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 #A9861A}
+.btn:disabled{opacity:.55; cursor:default}
+.btn:focus-visible,#er:focus-visible{outline:3px solid var(--safety); outline-offset:3px}
+
+/* letter: delivery note */
+.note{background:var(--paper); color:var(--paper-ink); border-radius:6px; padding:28px clamp(18px, 5vw, 40px) 32px; position:relative; box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.note::before{content:""; position:absolute; left:0; right:0; top:0; height:8px; border-radius:6px 6px 0 0; background:repeating-linear-gradient(135deg, var(--paint) 0 14px, var(--paper-ink) 14px 28px)}
+.note-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; padding-bottom:16px; border-bottom:2px solid var(--paper-ink)}
+.note-head img{height:38px; width:auto; display:block}
+.note-title{text-align:right; font-family:var(--f-road); font-weight:800; letter-spacing:.12em; font-size:.8rem; line-height:1.4}
+.note-title span{display:block; font-family:var(--f-body); font-weight:400; letter-spacing:0; color:var(--paper-muted)}
+.fields{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0; margin:0; border-bottom:1px solid #D9D5CA}
+.fields div{padding:10px 0; border-top:1px solid #D9D5CA; min-width:0}
+.fields div:nth-child(1),.fields div:nth-child(2){border-top:0}
+.fields dt{font-family:var(--f-road); font-weight:800; font-size:.68rem; letter-spacing:.14em; color:var(--paper-muted)}
+.fields dd{margin:0; font-weight:600}
+.note-body{font-family:var(--f-letter); font-size:1.12rem; line-height:1.95; display:grid; gap:16px; margin-top:24px; max-width:60ch}
+.note-body .to{font-weight:700; font-size:1.25rem}
+.sign-off{margin-top:26px; display:flex; justify-content:flex-end; align-items:center; gap:14px; font-family:var(--f-letter); font-weight:700; font-size:1.12rem}
+.round-stamp{width:74px; height:74px; border-radius:50%; border:3px solid var(--stamp); color:var(--stamp); display:grid; place-items:center; text-align:center; font-family:var(--f-display); font-size:.86rem; line-height:1.15; transform:rotate(-14deg); opacity:.85}
+
+/* elastic recovery */
+.lab{display:grid; gap:16px}
+.sec-eyebrow{font-family:var(--f-road); font-weight:800; letter-spacing:.14em; font-size:.78rem; color:var(--safety)}
+.lab h2,.cert h2{font-size:clamp(1.6rem, 5vw, 2.1rem)}
+.lab .desc{color:var(--muted); max-width:62ch}
+.bath{background:var(--asphalt-2); border:1px solid var(--rule); border-radius:14px; padding:14px; display:grid; gap:12px}
+.bath svg{display:block; width:100%; height:auto}
+.slider-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.slider-row label{font-family:var(--f-display); font-size:1.05rem}
+#er{flex:1 1 220px; min-width:0; accent-color:var(--paint); height:28px}
+.readout{font-family:var(--f-road); font-weight:800; font-variant-numeric:tabular-nums; color:var(--paint); min-width:6ch; text-align:right}
+#erOut{font-size:1.05rem}
+#erOut b{color:var(--paint); font-weight:600}
+
+/* certificate */
+.cert{display:grid; gap:16px}
+.cert-card{border:2px solid var(--ink); border-radius:4px; position:relative; overflow:hidden}
+.cert-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:12px 16px; border-bottom:2px solid var(--ink); font-family:var(--f-road); font-weight:800; font-size:.78rem; letter-spacing:.12em}
+.cert dl{margin:0}
+.cert-row{display:grid; grid-template-columns:minmax(96px, 30%) 1fr; border-bottom:1px solid var(--rule)}
+.cert-row:last-child{border-bottom:0}
+.cert-row dt{padding:12px 16px; color:var(--muted); border-right:1px solid var(--rule); font-size:.92rem}
+.cert-row dd{margin:0; padding:12px 16px; min-width:0}
+.cert-row dd small{color:var(--muted); font-size:.88rem}
+.pass{position:absolute; right:18px; bottom:16px; font-family:var(--f-display); color:var(--stamp); border:4px double var(--stamp); border-radius:8px; padding:4px 14px; font-size:1.5rem; transform:rotate(-10deg); background:rgba(23,24,27,.6)}
+
+footer{text-align:center; display:grid; gap:6px; color:var(--muted)}
+footer .road{font-family:var(--f-road); font-weight:800; letter-spacing:.16em; color:var(--paint); font-size:.85rem}
+.center-line{height:6px; background:repeating-linear-gradient(90deg, var(--paint) 0 36px, transparent 36px 64px); opacity:.85; border-radius:2px}
+
+#fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50}
+
+@keyframes vib{0%,100%{transform:translateY(0)}50%{transform:translateY(.7px)}}
+@keyframes steam{0%{opacity:0; transform:translateY(0)}30%{opacity:.7}100%{opacity:0; transform:translateY(-16px)}}
+@keyframes beacon{0%{opacity:1}100%{opacity:.25}}
+@keyframes puff{0%{opacity:.7; transform:translate(0,0) scale(.6)}100%{opacity:0; transform:translate(-8px,-18px) scale(1.6)}}
+@keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .moving .vib,.steam path,.beacon,.puff,.say.pop{animation:none}
+  .board-in{transition:none}
+}
+@media (max-width:480px){
+  .fields{grid-template-columns:1fr}
+  .fields div:nth-child(2){border-top:1px solid #D9D5CA}
+  .cert-row{grid-template-columns:1fr}
+  .cert-row dt{border-right:0; padding-bottom:0}
+  .cert-row dd{padding-top:2px}
+  .pass{position:static; display:inline-block; margin:6px 16px 14px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="topbar">
+      <div class="logo-plate"><img src="assets/kumho-logo.svg" alt="금호석유화학 KUMHO PETROCHEMICAL"></div>
+      <span class="chip">OCEANIA · SBS FOR PMB</span>
+    </div>
+    <div class="eyebrow">TO. 김우순 대리님 · 2026 연말 감사 카드</div>
+    <h1>고마운 것도 많고,<br>미안한 것도 많았던<br><span class="mark">2026년</span></h1>
+    <p class="lede">그래도 <b>대양주 SBS</b>를 위해, 우리 모두 정말 고생했습니다.</p>
+
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 600 270" role="img" aria-label="호주 아웃백 도로를 아스팔트 피니셔와 롤러가 포장하는 장면">
+        <defs>
+          <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2B1E4A"/><stop offset=".55" stop-color="#A2466A"/><stop offset="1" stop-color="#F08A3C"/>
+          </linearGradient>
+          <pattern id="gravel" width="9" height="7" patternUnits="userSpaceOnUse">
+            <rect width="9" height="7" fill="#8C6B4E"/><circle cx="2" cy="2" r="1.1" fill="#6E523B"/><circle cx="6.5" cy="5" r="1.3" fill="#A8876A"/>
+          </pattern>
+          <clipPath id="pavedClip"><rect id="pavedRect" x="0" y="0" width="120" height="270"/></clipPath>
+          <symbol id="roo" viewBox="-28 -44 46 46" overflow="visible">
+            <ellipse cx="-2" cy="-16" rx="9" ry="12" transform="rotate(-25 -2 -16)"/>
+            <ellipse cx="7" cy="-30" rx="5.5" ry="4"/>
+            <path d="M4 -33 L3.5 -41 L7.5 -34Z M8 -33 L9.5 -41 L10.5 -33Z"/>
+            <path d="M-8 -8 Q-20 -2 -26 2 Q-18 -7 -5 -13Z"/>
+            <path d="M-6 -7 L8 0 L-8 0Z"/>
+            <path d="M3 -21 L9 -16 L8 -15 L2 -19Z"/>
+          </symbol>
+        </defs>
+
+        <rect width="600" height="210" fill="url(#dusk)"/>
+        <g fill="#FFFFFF">
+          <circle cx="478" cy="34" r="2.4"/><circle cx="498" cy="58" r="2.2"/><circle cx="462" cy="64" r="2"/><circle cx="486" cy="86" r="2.6"/><circle cx="503" cy="74" r="1.3"/>
+          <circle cx="80" cy="28" r="1" opacity=".7"/><circle cx="200" cy="18" r="1.2" opacity=".6"/><circle cx="330" cy="40" r="1" opacity=".6"/><circle cx="560" cy="22" r="1.1" opacity=".7"/>
+        </g>
+        <text x="481" y="112" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="8" fill="#FFFFFF" opacity=".6" letter-spacing="1.5">SOUTHERN CROSS</text>
+        <circle cx="138" cy="200" r="42" fill="#FFB347" opacity=".9"/>
+        <path d="M300 200 C306 168 334 158 384 158 C432 158 456 170 464 200Z" fill="#9C3B22"/>
+        <path d="M330 170 Q336 186 330 200 M372 160 Q378 182 370 200 M414 162 Q420 184 414 200" stroke="#7B2D19" stroke-width="2" fill="none"/>
+        <rect y="198" width="600" height="72" fill="#B4532A"/>
+        <g fill="#7A8A3A"><ellipse cx="40" cy="250" rx="14" ry="5"/><ellipse cx="190" cy="254" rx="12" ry="4"/><ellipse cx="330" cy="252" rx="16" ry="5"/><ellipse cx="520" cy="250" rx="13" ry="5"/><ellipse cx="250" cy="201" rx="10" ry="3"/><ellipse cx="560" cy="201" rx="9" ry="3"/></g>
+
+        <!-- warning sign -->
+        <g transform="translate(26 150)">
+          <rect x="-1.5" y="18" width="3" height="40" fill="#8E9096"/>
+          <rect x="-15" y="-15" width="30" height="30" rx="3" transform="rotate(45)" fill="#F2C230" stroke="#17181B" stroke-width="2"/>
+          <use href="#roo" x="-11" y="-14" width="24" height="24" fill="#17181B"/>
+          <rect x="-17" y="24" width="34" height="11" rx="2" fill="#F2C230" stroke="#17181B" stroke-width="1.4"/>
+          <text x="0" y="32.5" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="7" fill="#17181B">SBS ROAD</text>
+        </g>
+
+        <!-- route signs (revealed as the road is paved) -->
+        <g class="sign" data-x="160" transform="translate(160 146)"><rect x="-1.5" y="40" width="3" height="20" fill="#8E9096"/><g class="board-in"><rect x="-1.5" y="30" width="3" height="12" fill="#8E9096"/><rect x="-44" y="-4" width="88" height="40" rx="6" fill="#0E6B3F" stroke="#FFFFFF" stroke-width="2.5"/><text x="0" y="11" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="10" fill="#FFFFFF" opacity=".85">고마운 것</text><text x="0" y="29" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="16" fill="#FFFFFF">많음 ↑</text></g></g>
+        <g class="sign" data-x="280" transform="translate(280 146)"><rect x="-1.5" y="40" width="3" height="20" fill="#8E9096"/><g class="board-in"><rect x="-1.5" y="30" width="3" height="12" fill="#8E9096"/><rect x="-44" y="-4" width="88" height="40" rx="6" fill="#0E6B3F" stroke="#FFFFFF" stroke-width="2.5"/><text x="0" y="11" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="10" fill="#FFFFFF" opacity=".85">미안한 것</text><text x="0" y="29" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="16" fill="#FFFFFF">이것도 많음</text></g></g>
+        <g class="sign" data-x="400" transform="translate(400 146)"><rect x="-1.5" y="40" width="3" height="20" fill="#8E9096"/><g class="board-in"><rect x="-1.5" y="30" width="3" height="12" fill="#8E9096"/><rect x="-44" y="-4" width="88" height="40" rx="6" fill="#0E6B3F" stroke="#FFFFFF" stroke-width="2.5"/><text x="0" y="11" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="10" fill="#FFFFFF" opacity=".85">같이 고생한 것</text><text x="0" y="29" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="16" fill="#FFFFFF">전부 다</text></g></g>
+        <g class="sign" data-x="520" transform="translate(520 146)"><rect x="-1.5" y="40" width="3" height="20" fill="#8E9096"/><g class="board-in"><rect x="-1.5" y="30" width="3" height="12" fill="#8E9096"/><rect x="-44" y="-4" width="88" height="40" rx="6" fill="#0E6B3F" stroke="#FFFFFF" stroke-width="2.5"/><text x="0" y="11" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="10" fill="#FFFFFF" opacity=".85">NEXT</text><text x="0" y="29" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="16" fill="#F2C230">2027 →</text></g></g>
+
+        <!-- road: gravel base, paved asphalt clipped to the paver's progress -->
+        <rect y="206" width="600" height="34" fill="url(#gravel)"/>
+        <rect y="232" width="600" height="8" fill="#5A4636"/>
+        <g clip-path="url(#pavedClip)">
+          <rect y="205" width="600" height="28" fill="#1E1F22"/>
+          <rect y="232" width="600" height="8" fill="#101113"/>
+          <line x1="0" y1="208" x2="600" y2="208" stroke="#EDEAE2" stroke-width="1.6"/>
+          <line x1="0" y1="229.5" x2="600" y2="229.5" stroke="#EDEAE2" stroke-width="1.6"/>
+          <line x1="6" y1="219" x2="600" y2="219" stroke="#F2C230" stroke-width="3" stroke-dasharray="20 14"/>
+        </g>
+
+        <!-- kangaroo -->
+        <g id="kanga" transform="translate(70 206)"><g id="kangaHop"><use href="#roo" x="-26" y="-42" width="44" height="44" fill="#C06A35"/></g></g>
+
+        <!-- roller -->
+        <g id="roller" transform="translate(20 206)">
+          <g class="vib">
+            <rect x="2" y="-36" width="64" height="17" rx="4" fill="#F2C230"/>
+            <rect x="24" y="-58" width="3" height="22" fill="#2A2B30"/><rect x="48" y="-58" width="3" height="22" fill="#2A2B30"/>
+            <rect x="20" y="-62" width="36" height="5" rx="2" fill="#FF7A1A"/>
+            <circle cx="38" cy="-44" r="5" fill="#F1C9A0"/><path d="M32 -45 a6 6 0 0 1 12 0Z" fill="#FF7A1A"/>
+            <text x="34" y="-24" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="7.5" fill="#1E1F22">ROLLER</text>
+            <g id="drumA"><circle cx="11" cy="-12" r="12" fill="#D9D9D9" stroke="#55575E" stroke-width="2"/><path d="M11 -22 V-2 M1 -12 H21" stroke="#9A9CA2" stroke-width="1.5"/></g>
+            <g id="drumB"><circle cx="57" cy="-12" r="12" fill="#D9D9D9" stroke="#55575E" stroke-width="2"/><text x="57" y="-9" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="8.5" fill="#C4552D">SBS</text></g>
+          </g>
+        </g>
+
+        <!-- paver (asphalt finisher) -->
+        <g id="paver" transform="translate(120 206)">
+          <g class="steam" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <path d="M-34 -2 q-4 -6 0 -12 q4 -6 0 -12"/><path d="M-22 -2 q-4 -6 0 -12 q4 -6 0 -12"/><path d="M-10 -2 q-4 -6 0 -12 q4 -6 0 -12"/>
+          </g>
+          <g class="vib">
+            <rect x="0" y="-11" width="16" height="12" fill="#3A3B40"/>
+            <rect x="10" y="-9" width="56" height="10" rx="5" fill="#26272B"/>
+            <g fill="#5A5C63"><circle cx="17" cy="-4" r="3.2"/><circle cx="29" cy="-4" r="3.2"/><circle cx="41" cy="-4" r="3.2"/><circle cx="53" cy="-4" r="3.2"/><circle cx="60" cy="-4" r="3.2"/></g>
+            <rect x="6" y="-37" width="62" height="28" rx="4" fill="#F2C230"/>
+            <rect x="6" y="-15" width="62" height="4" fill="#1E1F22" opacity=".8"/>
+            <text x="37" y="-21" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="8" fill="#1E1F22">SBS · PMB</text>
+            <polygon points="68,-31 92,-40 92,-10 68,-10" fill="#D9A520" stroke="#1E1F22" stroke-width="1.5"/>
+            <path d="M70 -31 L90 -38" stroke="#1E1F22" stroke-width="3"/>
+            <rect x="14" y="-63" width="3" height="26" fill="#2A2B30"/><rect x="46" y="-63" width="3" height="26" fill="#2A2B30"/>
+            <rect x="10" y="-67" width="42" height="5" rx="2" fill="#FF7A1A"/>
+            <circle class="beacon" cx="20" cy="-70" r="3" fill="#FF7A1A"/>
+            <circle cx="31" cy="-45" r="5" fill="#F1C9A0"/><path d="M25 -46 a6 6 0 0 1 12 0Z" fill="#FF7A1A"/>
+            <rect x="26" y="-41" width="10" height="5" rx="1" fill="#FF7A1A"/>
+            <rect x="58" y="-52" width="3.5" height="15" fill="#55575E"/>
+            <circle class="puff" cx="60" cy="-56" r="4" fill="#BDBFC4"/>
+            <circle class="puff" cx="60" cy="-56" r="4" fill="#BDBFC4"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="dash">
+      <div class="dash-head">
+        <span class="km" id="km">START · 2026.01</span>
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <p class="say" id="say" aria-live="polite">포장 준비 완료. 버튼을 누르면 올해 우리가 같이 깐 길을 따라갑니다.</p>
+      <button class="btn" id="go" type="button">포장 시작</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="note-h">
+    <article class="note">
+      <div class="note-head">
+        <img src="assets/kumho-logo.svg" alt="금호석유화학 KUMHO PETROCHEMICAL">
+        <div class="note-title">DELIVERY NOTE<span>인수증 No. 2026-OCE-1201</span></div>
+      </div>
+      <dl class="fields">
+        <div><dt>받는 분</dt><dd>김우순 대리님</dd></div>
+        <div><dt>보내는 사람</dt><dd>주신</dd></div>
+        <div><dt>품목</dt><dd>감사한 마음 1식 (미안한 마음 동봉)</dd></div>
+        <div><dt>도착지</dt><dd>2027년, 같은 길</dd></div>
+      </dl>
+      <div class="note-body">
+        <h2 id="note-h" class="to">김우순 대리님께</h2>
+        <p>올 한 해도 정말 감사한 것이 많았습니다. 그리고 솔직히 미안한 것도 많았습니다. 바쁘신 와중에 더 바쁘게 만들어 드린 순간들, 고맙다는 말을 제때 못 하고 지나간 순간들이 자꾸 떠오르네요.</p>
+        <p>그래도 돌아보면, 대양주에 SBS를 한 톤이라도 더 보내 보겠다고 우리 모두 정말 고생했습니다. 지금도 호주 어딘가의 도로 밑에는 우리가 함께 보낸 SBS가 깔려 있을 거예요.</p>
+        <p>SBS 넣은 아스팔트가 무거운 트럭이 지나가도 쉽게 갈라지지 않는 것처럼, 우리도 올 한 해 잘 버텨 냈다고 생각합니다. 정말 수고 많으셨습니다. 내년에도 같은 길, 같이 깔아요.</p>
+      </div>
+      <div class="sign-off"><span>2026년 12월, 주신 드림</span><span class="round-stamp" aria-hidden="true">인수<br>완료</span></div>
+    </article>
+  </section>
+
+  <section class="lab" aria-labelledby="lab-h">
+    <span class="sec-eyebrow">ELASTIC RECOVERY · 25 °C · 10 cm</span>
+    <h2 id="lab-h">우리 팀 탄성 회복 시험</h2>
+    <p class="desc">SBS를 넣은 아스팔트 바인더는 늘였다 놓으면 원래대로 돌아오는 힘이 좋습니다. 그래서 무거운 트럭이 지나가도 쉽게 갈라지지 않죠. 우리 팀도 한번 늘려 보세요.</p>
+    <div class="bath">
+      <svg viewBox="0 0 420 120" aria-hidden="true">
+        <rect x="6" y="18" width="408" height="70" rx="8" fill="#1F4B5A" opacity=".55"/>
+        <text x="16" y="32" font-family="Overpass, sans-serif" font-weight="800" font-size="9" fill="#9FD3E0" letter-spacing="1">WATER BATH 25 °C</text>
+        <rect x="20" y="36" width="30" height="38" rx="3" fill="#8E9096"/>
+        <path id="strand" d="M50 44 Q70 44 90 44 L90 66 Q70 66 50 66Z" fill="#111214"/>
+        <g id="clampR" transform="translate(90 0)"><rect x="0" y="36" width="30" height="38" rx="3" fill="#F2C230"/><path d="M10 46 V64 M20 46 V64" stroke="#17181B" stroke-width="2"/></g>
+        <g font-family="Overpass, sans-serif" font-weight="800" font-size="9" fill="#A9ABB1" text-anchor="middle">
+          <line x1="90" y1="98" x2="370" y2="98" stroke="#55575E" stroke-width="1.5"/>
+          <g stroke="#55575E" stroke-width="1.5"><line x1="90" y1="94" x2="90" y2="102"/><line x1="146" y1="94" x2="146" y2="102"/><line x1="202" y1="94" x2="202" y2="102"/><line x1="258" y1="94" x2="258" y2="102"/><line x1="314" y1="94" x2="314" y2="102"/><line x1="370" y1="94" x2="370" y2="102"/></g>
+          <text x="90" y="114">0</text><text x="146" y="114">2</text><text x="202" y="114">4</text><text x="258" y="114">6</text><text x="314" y="114">8</text><text x="370" y="114">10 cm</text>
+        </g>
+      </svg>
+      <div class="slider-row">
+        <label for="er">늘려 보기</label>
+        <input type="range" id="er" min="0" max="10" step="0.1" value="0">
+        <span class="readout"><span id="erVal">0.0</span> cm</span>
+      </div>
+      <p id="erOut" aria-live="polite">끝까지 늘렸다가 손을 놓아 보세요.</p>
+    </div>
+  </section>
+
+  <section class="cert" aria-labelledby="cert-h">
+    <span class="sec-eyebrow">TEST CERTIFICATE</span>
+    <h2 id="cert-h">2026 팀 바인더 시험 성적서</h2>
+    <div class="cert-card">
+      <div class="cert-top"><span>No. 2026-OCE-SBS</span><span>OCEANIA · PMB</span></div>
+      <dl>
+        <div class="cert-row"><dt>시료</dt><dd>2026 대양주 SBS 팀</dd></div>
+        <div class="cert-row"><dt>용도</dt><dd>호주 아스팔트 포장용 개질 바인더 <small>(Polymer Modified Binder)</small></dd></div>
+        <div class="cert-row"><dt>담당</dt><dd>김우순 대리님 외 우리 모두</dd></div>
+        <div class="cert-row"><dt>SBS 투입량</dt><dd>진심 100%</dd></div>
+        <div class="cert-row"><dt>탄성 회복률</dt><dd>100% <small>미안한 일까지 회복</small></dd></div>
+        <div class="cert-row"><dt>균열 저항</dt><dd>최상 <small>어떤 일에도 갈라지지 않음</small></dd></div>
+        <div class="cert-row"><dt>다음 시공</dt><dd>2027년 전 구간</dd></div>
+      </dl>
+      <span class="pass" aria-label="판정 합격">합격 PASS</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="center-line" aria-hidden="true"></div>
+    <span class="road">NEXT 2027 · KEEP PAVING</span>
+    <span>한 해 동안 정말 수고 많으셨습니다.</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = $('#scene svg'), paver = $('#paver'), roller = $('#roller'), paved = $('#pavedRect');
+  const drumA = $('#drumA'), drumB = $('#drumB'), kanga = $('#kanga'), kangaHop = $('#kangaHop');
+  const signs = [...document.querySelectorAll('.sign')];
+  const meter = [...document.querySelectorAll('.meter i')];
+  const go = $('#go'), say = $('#say'), km = $('#km');
+
+  const STOPS = [120, 214, 334, 454, 700];
+  const KM = ['START · 2026.01', '구간 1 / 4', '구간 2 / 4', '구간 3 / 4', '완공 · 2026.12'];
+  const MSGS = [
+    '포장 준비 완료. 버튼을 누르면 올해 우리가 같이 깐 길을 따라갑니다.',
+    '감사한 것, 정말 많았습니다. 하나하나 적으면 이 길이 끝나지 않을 만큼요.',
+    '미안한 것도 많았습니다. 급하게 부탁드린 일들, 제때 못 드린 고맙다는 말까지요.',
+    '그래도 대양주 SBS를 위해, 우리 모두 정말 고생했습니다.',
+    '덕분에 올해 길도 튼튼하게 깔렸습니다. 2027년에도 같은 길, 같이 갑시다!'
+  ];
+  const BTN = ['포장 시작', '다음 구간 포장', '다음 구간 포장', '마지막 구간 포장', '처음부터 다시'];
+  let stage = 0, p = STOPS[0], busy = false, ac = null;
+
+  function tween(dur, fn, ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) {
+    return new Promise(res => {
+      if (reduce || dur <= 0) { fn(1); res(); return; }
+      const t0 = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        fn(ease(t));
+        if (t < 1) requestAnimationFrame(step); else res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  const lin = t => t;
+
+  function place(x) {
+    p = x;
+    paved.setAttribute('width', Math.max(0, x).toFixed(1));
+    paver.setAttribute('transform', `translate(${x.toFixed(1)} 206)`);
+    const rx = x - 100;
+    roller.setAttribute('transform', `translate(${rx.toFixed(1)} 206)`);
+    const deg = ((x - STOPS[0]) / 12) * 57.3;
+    drumA.setAttribute('transform', `rotate(${deg.toFixed(0)} 11 -12)`);
+    drumB.setAttribute('transform', `rotate(${deg.toFixed(0)} 57 -12)`);
+    signs.forEach(s => { if (x > +s.dataset.x + 26) s.classList.add('up'); });
+  }
+
+  function audio() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { ac = null; }
+    return ac;
+  }
+  function tone(freq, start, len, type, vol, endFreq) {
+    if (!ac) return;
+    const t = ac.currentTime + start, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + len * .8);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + .02);
+  }
+  const beepBeep = () => { tone(1050, 0, .12, 'square', .06); tone(1050, .22, .12, 'square', .06); };
+  const horn = () => { tone(330, 0, .35, 'sawtooth', .08); tone(415, 0, .35, 'sawtooth', .06); tone(330, .45, .55, 'sawtooth', .08); tone(415, .45, .55, 'sawtooth', .06); };
+  const boing = () => tone(180, 0, .5, 'sine', .25, 520);
+
+  function show() {
+    km.textContent = KM[stage];
+    say.textContent = MSGS[stage];
+    say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
+    meter.forEach((m, i) => m.classList.toggle('on', i < stage));
+    go.textContent = BTN[stage];
+  }
+
+  function reset() {
+    stage = 0;
+    signs.forEach(s => s.classList.remove('up'));
+    kanga.setAttribute('transform', 'translate(70 206)');
+    place(STOPS[0]); show();
+  }
+
+  async function advance() {
+    if (busy) return;
+    audio();
+    if (stage === 4) { reset(); return; }
+    busy = true; go.disabled = true;
+    beepBeep();
+    const from = p, to = STOPS[stage + 1];
+    scene.classList.add('moving');
+    await tween(stage === 3 ? 2400 : 1500, e => place(from + (to - from) * e));
+    scene.classList.remove('moving');
+    stage++;
+    show();
+    if (stage === 4) finale();
+    busy = false; go.disabled = false;
+  }
+
+  async function finale() {
+    horn(); confetti();
+    await tween(2600, t => {
+      const x = 70 + 600 * t;
+      const hop = Math.abs(Math.sin(t * Math.PI * 7)) * 22;
+      kanga.setAttribute('transform', `translate(${x.toFixed(1)} 206)`);
+      kangaHop.setAttribute('transform', `translate(0 ${(-hop).toFixed(1)})`);
+    }, lin);
+    kangaHop.setAttribute('transform', '');
+  }
+
+  go.addEventListener('click', advance);
+  $('#scene').addEventListener('click', advance);
+
+  /* elastic recovery test */
+  const er = $('#er'), strand = $('#strand'), clampR = $('#clampR'), erVal = $('#erVal'), erOut = $('#erOut');
+  let maxS = 0, recovering = false;
+  function drawER(s) {
+    const R = 90 + s * 28, t = Math.max(1.4, 11 / (1 + Math.max(0, s) * .55)), mx = (50 + R) / 2;
+    strand.setAttribute('d', `M50 44 Q${mx.toFixed(1)} ${(66 - 2 * t).toFixed(1)} ${R.toFixed(1)} 44 L${R.toFixed(1)} 66 Q${mx.toFixed(1)} ${(44 + 2 * t).toFixed(1)} 50 66Z`);
+    clampR.setAttribute('transform', `translate(${R.toFixed(1)} 0)`);
+    erVal.textContent = Math.max(0, s).toFixed(1);
+  }
+  er.addEventListener('input', () => {
+    if (recovering) return;
+    const s = +er.value; maxS = Math.max(maxS, s); drawER(s);
+  });
+  function release() {
+    const s0 = +er.value;
+    if (recovering || s0 <= 0) return;
+    recovering = true; audio(); boing();
+    tween(1200, t => drawER(s0 * Math.exp(-4 * t) * Math.cos(9 * t)), lin).then(() => {
+      drawER(0); er.value = 0; recovering = false;
+      const m = maxS; maxS = 0;
+      erOut.innerHTML = m >= 9.9
+        ? '10 cm 끝까지 늘렸는데도 <b>탄성 회복률 100%</b>. 미안한 일이 있어도 우리는 다시 제자리로 돌아옵니다.'
+        : `${m.toFixed(1)} cm 늘렸다 놓았더니 <b>탄성 회복률 100%</b>. 10 cm 끝까지 늘려도 돌아옵니다.`;
+      if (m >= 9.9) confetti(40);
+    });
+  }
+  ['pointerup', 'mouseup', 'touchend', 'keyup', 'change'].forEach(ev => er.addEventListener(ev, release));
+
+  /* confetti: SBS crumbs and road-paint dashes */
+  const cv = $('#fx'), cx = cv.getContext('2d');
+  let parts = [], raf = 0;
+  function confetti(n = 110) {
+    if (reduce) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < n; i++) {
+      const kind = Math.random();
+      parts.push({
+        x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .4,
+        vx: (Math.random() - .5) * 2, vy: 1.6 + Math.random() * 2.6,
+        r: 3 + Math.random() * 5, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .2,
+        kind: kind < .55 ? 'crumb' : kind < .85 ? 'dash' : 'orange'
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(draw);
+  }
+  function draw() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(q => q.y < innerHeight + 30);
+    for (const q of parts) {
+      q.x += q.vx; q.y += q.vy; q.vy += .03; q.rot += q.vr;
+      cx.save(); cx.translate(q.x, q.y); cx.rotate(q.rot);
+      if (q.kind === 'crumb') {
+        cx.fillStyle = '#F4F1E6';
+        cx.beginPath();
+        cx.moveTo(-q.r, -q.r * .4); cx.lineTo(-q.r * .2, -q.r); cx.lineTo(q.r, -q.r * .3);
+        cx.lineTo(q.r * .6, q.r * .8); cx.lineTo(-q.r * .5, q.r * .7); cx.closePath(); cx.fill();
+      } else {
+        cx.fillStyle = q.kind === 'dash' ? '#F2C230' : '#FF7A1A';
+        cx.fillRect(-q.r * 1.6, -q.r * .35, q.r * 3.2, q.r * .7);
+      }
+      cx.restore();
+    }
+    if (parts.length) raf = requestAnimationFrame(draw);
+    else { raf = 0; cx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  place(STOPS[0]); drawER(0);
+})();
+</script>
+</body>
+</html>
